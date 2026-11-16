@@ -35,6 +35,7 @@ CREATE TABLE channel (
 CREATE TABLE job (
   id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   company_id BIGINT NOT NULL REFERENCES company(id),
+  channel_id BIGINT REFERENCES channel(id),
   role_category_id BIGINT REFERENCES role_category(id),
   title TEXT NOT NULL,
   description TEXT,
@@ -58,7 +59,6 @@ CREATE TABLE contact (
 CREATE TABLE application (
   id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   job_id BIGINT NOT NULL REFERENCES job(id),
-  channel_id BIGINT REFERENCES channel(id),
   contact_id BIGINT REFERENCES contact(id),
   applied_at DATE,
   status application_status NOT NULL DEFAULT 'planned',
@@ -67,14 +67,14 @@ CREATE TABLE application (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at TIMESTAMPTZ,
   CONSTRAINT applied_requires_date
-    CHECK (status = 'planned' OR (applied_at IS NOT NULL AND channel_id IS NOT NULL)),
+    CHECK (status = 'planned' OR applied_at IS NOT NULL),
   CONSTRAINT response_after_applied
     CHECK (response_at IS NULL OR (applied_at IS NOT NULL AND response_at >= applied_at))
 );
 
+CREATE INDEX ON job (channel_id);
 CREATE INDEX ON job (company_id);
 CREATE INDEX ON job (role_category_id);
 CREATE INDEX ON contact (company_id);
 CREATE INDEX ON application (job_id);
-CREATE INDEX ON application (channel_id);
 CREATE INDEX ON application (contact_id);

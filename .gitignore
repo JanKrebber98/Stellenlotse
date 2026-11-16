@@ -43,3 +43,7 @@ graphify-out/
 pgdata/
 *.dump
 *.sql.gz
+
+
+# SQL
+db/eigene_daten.sql
