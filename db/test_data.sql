@@ -1,8 +1,8 @@
 -- Testdaten für den Bewerbungs-Tracker
 -- Nur ausgedachte Daten (Firmen, Personen und Adressen sind erfunden).
--- Echte Bewerbungen liegen in eigene_daten.sql (nicht im Repo).
+-- Echte Bewerbungen liegen in own_data.sql (nicht im Repo).
 -- Kann beliebig oft ausgeführt werden: leert vorher alle Tabellen.
--- Reihenfolge: schema.sql -> testdaten.sql -> (optional) eigene_daten.sql
+-- Reihenfolge: schema.sql -> test_data.sql -> (optional) own_data.sql
 
 TRUNCATE application, contact, job, channel, role_category, company RESTART IDENTITY CASCADE;
 

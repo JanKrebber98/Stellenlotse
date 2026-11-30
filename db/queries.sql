@@ -1,9 +1,9 @@
 -- Abfragen für den Bewerbungs-Tracker
--- Voraussetzung: schema.sql und testdaten.sql (optional eigene_daten.sql) wurden ausgeführt.
+-- Voraussetzung: schema.sql und test_data.sql (optional own_data.sql) wurden ausgeführt.
 --
 -- Begriffe:
---   "abgeschickt" = Status ist nicht 'planned'
---   "Antwort"     = Status ist 'interview', 'rejected' oder 'offer'
+--   "sent"     = Status ist nicht 'planned'
+--   "response" = Status ist 'interview', 'rejected' oder 'offer'
 --                   (über den Status, nicht über response_at, weil das Antwortdatum
 --                    bei echten Bewerbungen oft fehlt)
 
@@ -12,30 +12,30 @@
 --    Wie viel Prozent der abgeschickten Bewerbungen haben eine Antwort bekommen?
 --    Übt: JOIN über zwei Tabellen, GROUP BY, FILTER, Division mit Nachkommastellen
 SELECT
-    ch.name                                                        AS kanal,
-    count(*)                                                       AS abgeschickt,
-    count(*) FILTER (WHERE a.status IN ('interview', 'rejected', 'offer')) AS mit_antwort,
+    ch.name                                                        AS channel,
+    count(*)                                                       AS sent,
+    count(*) FILTER (WHERE a.status IN ('interview', 'rejected', 'offer')) AS with_response,
     round(
         100.0 * count(*) FILTER (WHERE a.status IN ('interview', 'rejected', 'offer'))
         / count(*),
         1
-    )                                                              AS ruecklauf_prozent
+    )                                                              AS response_rate_pct
 FROM application a
 JOIN job j      ON j.id = a.job_id
 JOIN channel ch ON ch.id = j.channel_id
 WHERE a.status <> 'planned'
 GROUP BY ch.name
-ORDER BY ruecklauf_prozent DESC, kanal;
+ORDER BY response_rate_pct DESC, channel;
 
 
 -- 2. Offene Bewerbungen, die älter als 14 Tage sind
 --    Bei welchen Bewerbungen sollte ich nachfassen?
 --    Übt: WHERE mit Datumsrechnung, JOIN
 SELECT
-    c.name                       AS firma,
-    j.title                      AS stelle,
-    a.applied_at                 AS beworben_am,
-    current_date - a.applied_at  AS tage_ohne_antwort
+    c.name                       AS company,
+    j.title                      AS job_title,
+    a.applied_at,
+    current_date - a.applied_at  AS days_without_response
 FROM application a
 JOIN job j     ON j.id = a.job_id
 JOIN company c ON c.id = j.company_id
@@ -48,27 +48,27 @@ ORDER BY a.applied_at;
 --    Wie viele Bewerbungen habe ich pro Kalenderwoche abgeschickt?
 --    Übt: date_trunc, GROUP BY, Formatierung mit to_char
 SELECT
-    date_trunc('week', a.applied_at)::date        AS woche_ab,
-    to_char(a.applied_at, 'IYYY "KW" IW')         AS kalenderwoche,
-    count(*)                                      AS anzahl
+    date_trunc('week', a.applied_at)::date        AS week_start,
+    to_char(a.applied_at, 'IYYY"-W"IW')           AS calendar_week,
+    count(*)                                      AS total
 FROM application a
 WHERE a.applied_at IS NOT NULL
-GROUP BY woche_ab, kalenderwoche
-ORDER BY woche_ab;
+GROUP BY week_start, calendar_week
+ORDER BY week_start;
 
 
 -- 4. Alle Bewerbungen mit Firma, Stelle, Kanal und Ansprechpartner
 --    Gesamtübersicht wie in der Notion-Liste
 --    Übt: JOIN über mehrere Tabellen, LEFT JOIN für optionale Werte
 SELECT
-    c.name                                   AS firma,
-    j.title                                  AS stelle,
-    coalesce(rc.name, '(ohne Kategorie)')    AS kategorie,
-    ch.name                                  AS kanal,
-    j.location                               AS ort,
+    c.name                                   AS company,
+    j.title                                  AS job_title,
+    coalesce(rc.name, '(no category)')       AS category,
+    ch.name                                  AS channel,
+    j.location                               AS location,
     a.status,
-    a.applied_at                             AS beworben_am,
-    ct.name                                  AS ansprechpartner
+    a.applied_at,
+    ct.name                                  AS contact_person
 FROM application a
 JOIN job j                   ON j.id = a.job_id
 JOIN company c               ON c.id = j.company_id
@@ -81,9 +81,9 @@ ORDER BY a.applied_at DESC NULLS FIRST, c.name;
 -- 5. Stellen, zu denen es noch gar keine Bewerbung gibt (auch keine geplante)
 --    Übt: LEFT JOIN ... IS NULL (Anti-Join)
 SELECT
-    c.name   AS firma,
-    j.title  AS stelle,
-    ch.name  AS kanal,
+    c.name   AS company,
+    j.title  AS job_title,
+    ch.name  AS channel,
     j.reference_number
 FROM job j
 JOIN company c          ON c.id = j.company_id
@@ -97,67 +97,67 @@ ORDER BY c.name;
 --    Nur Bewerbungen mit bekanntem Antwortdatum
 --    Übt: AVG, Datumsdifferenz (date - date ergibt ganze Tage)
 SELECT
-    ch.name                                       AS kanal,
-    count(*)                                      AS antworten,
-    round(avg(a.response_at - a.applied_at), 1)   AS durchschnitt_tage,
-    min(a.response_at - a.applied_at)             AS schnellste,
-    max(a.response_at - a.applied_at)             AS langsamste
+    ch.name                                       AS channel,
+    count(*)                                      AS responses,
+    round(avg(a.response_at - a.applied_at), 1)   AS avg_days,
+    min(a.response_at - a.applied_at)             AS fastest_days,
+    max(a.response_at - a.applied_at)             AS slowest_days
 FROM application a
 JOIN job j      ON j.id = a.job_id
 JOIN channel ch ON ch.id = j.channel_id
 WHERE a.response_at IS NOT NULL
 GROUP BY ch.name
-ORDER BY durchschnitt_tage;
+ORDER BY avg_days;
 
 
 -- 7. Firmen, bei denen ich mich mehr als einmal beworben habe
 --    Übt: GROUP BY mit HAVING (Filter nach der Gruppierung)
 SELECT
-    c.name                   AS firma,
-    count(*)                 AS bewerbungen,
-    count(DISTINCT j.id)     AS verschiedene_stellen
+    c.name                   AS company,
+    count(*)                 AS applications,
+    count(DISTINCT j.id)     AS distinct_jobs
 FROM application a
 JOIN job j     ON j.id = a.job_id
 JOIN company c ON c.id = j.company_id
 WHERE a.status <> 'planned'
 GROUP BY c.name
 HAVING count(*) > 1
-ORDER BY bewerbungen DESC;
+ORDER BY applications DESC;
 
 
 -- 8. Kanäle mit überdurchschnittlicher Rücklaufquote
 --    Vergleich jedes Kanals mit der Quote über alle Kanäle
 --    Übt: Unterabfrage in FROM (abgeleitete Tabelle) und skalare Unterabfrage in WHERE
 SELECT
-    kanal,
-    abgeschickt,
-    ruecklauf_prozent
+    channel,
+    sent,
+    response_rate_pct
 FROM (
     SELECT
-        ch.name  AS kanal,
-        count(*) AS abgeschickt,
+        ch.name  AS channel,
+        count(*) AS sent,
         round(100.0 * count(*) FILTER (WHERE a.status IN ('interview', 'rejected', 'offer'))
-              / count(*), 1) AS ruecklauf_prozent
+              / count(*), 1) AS response_rate_pct
     FROM application a
     JOIN job j      ON j.id = a.job_id
     JOIN channel ch ON ch.id = j.channel_id
     WHERE a.status <> 'planned'
     GROUP BY ch.name
-) AS pro_kanal
-WHERE ruecklauf_prozent > (
+) AS per_channel
+WHERE response_rate_pct > (
     SELECT 100.0 * count(*) FILTER (WHERE status IN ('interview', 'rejected', 'offer'))
            / count(*)
     FROM application
     WHERE status <> 'planned'
 )
-ORDER BY ruecklauf_prozent DESC;
+ORDER BY response_rate_pct DESC;
 
 
 -- 9. Anzahl Bewerbungen pro Status, auch Status mit 0 Treffern
 --    Übt: alle ENUM-Werte als Tabelle (unnest + enum_range), LEFT JOIN, count auf Spalte statt *
 SELECT
     s.status,
-    count(a.id) AS anzahl
+    count(a.id) AS total
 FROM unnest(enum_range(NULL::application_status)) AS s(status)
 LEFT JOIN application a ON a.status = s.status
 GROUP BY s.status
@@ -168,17 +168,17 @@ ORDER BY s.status;   -- ENUM sortiert nach Definitionsreihenfolge (= Prozessabla
 --     Bei wie viel Prozent der abgeschickten Bewerbungen kam es zu Gespräch oder Angebot?
 --     Übt: LEFT JOIN, CASE, GROUP BY über eine optionale Spalte
 SELECT
-    coalesce(rc.name, '(ohne Kategorie)')   AS kategorie,
-    count(*)                                AS abgeschickt,
-    sum(CASE WHEN a.status IN ('interview', 'offer') THEN 1 ELSE 0 END) AS erfolgreich,
+    coalesce(rc.name, '(no category)')      AS category,
+    count(*)                                AS sent,
+    sum(CASE WHEN a.status IN ('interview', 'offer') THEN 1 ELSE 0 END) AS successful,
     round(
         100.0 * sum(CASE WHEN a.status IN ('interview', 'offer') THEN 1 ELSE 0 END)
         / count(*),
         1
-    )                                       AS erfolgsquote_prozent
+    )                                       AS success_rate_pct
 FROM application a
 JOIN job j                 ON j.id = a.job_id
 LEFT JOIN role_category rc ON rc.id = j.role_category_id
 WHERE a.status <> 'planned'
 GROUP BY rc.name
-ORDER BY erfolgsquote_prozent DESC, kategorie;
+ORDER BY success_rate_pct DESC, category;

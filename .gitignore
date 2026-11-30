@@ -45,4 +45,4 @@ pgdata/
 
 
 # SQL
-db/eigene_daten.sql
+db/own_data.sql
