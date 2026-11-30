@@ -11,7 +11,7 @@ CREATE TYPE application_status AS ENUM (
 
 CREATE TABLE company (
   id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  name TEXT NOT NULL,
+  name TEXT NOT NULL UNIQUE,
   address TEXT,
   website TEXT,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),

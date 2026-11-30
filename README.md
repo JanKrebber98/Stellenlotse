@@ -43,7 +43,7 @@ erDiagram
 
     company {
         bigint id PK
-        text name
+        text name UK
         text address
         text website
         timestamptz created_at
