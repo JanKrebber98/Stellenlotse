@@ -29,3 +29,69 @@
    ```
 
    Mit `docker compose down -v` wird zusätzlich das Daten-Volume gelöscht.
+
+## Datenmodell
+
+```mermaid
+erDiagram
+    company ||--o{ job : "bietet an"
+    company ||--o{ contact : "hat"
+    channel |o--o{ job : "veröffentlicht"
+    role_category |o--o{ job : "kategorisiert"
+    job ||--o{ application : "erhält"
+    contact |o--o{ application : "betreut"
+
+    company {
+        bigint id PK
+        text name
+        text address
+        text website
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    channel {
+        bigint id PK
+        text name UK
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    role_category {
+        bigint id PK
+        text name UK
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    job {
+        bigint id PK
+        bigint company_id FK
+        bigint channel_id FK "optional"
+        bigint role_category_id FK "optional"
+        text title
+        text description
+        text location
+        text url
+        text reference_number UK
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    contact {
+        bigint id PK
+        bigint company_id FK
+        text name
+        text email
+        text phone
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    application {
+        bigint id PK
+        bigint job_id FK
+        bigint contact_id FK "optional"
+        date applied_at "Pflicht außer bei planned"
+        application_status status "planned, applied, interview, rejected, offer"
+        date response_at
+        text notes
+        timestamptz created_at
+        timestamptz updated_at
+    }
+```
