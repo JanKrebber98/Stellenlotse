@@ -5,6 +5,7 @@ import pytest
 import requests
 
 from job_search.api_client import BASE_URL, fetch_all_jobs, fetch_page
+from job_search.errors import ApiError, ApiFormatError
 
 LoadFixture = Callable[[str], dict[str, Any]]
 
@@ -128,3 +129,85 @@ def test_fetch_all_jobs_stops_at_max_pages(
 
     assert len(jobs) == 15
     assert fake.requested_pages == [1, 2, 3]
+
+
+# ---------- Fehlerfälle von fetch_page ----------
+
+
+class FakeErrorResponse:
+    """Antwort mit frei wählbarem Status und Inhalt, um Fehler der API nachzustellen."""
+
+    def __init__(self, status_code: int = 200, body: Any = None, invalid_json: bool = False) -> None:
+        self.status_code = status_code
+        self._body = body
+        self._invalid_json = invalid_json
+
+    def raise_for_status(self) -> None:
+        if self.status_code >= 400:
+            raise requests.HTTPError(f"{self.status_code} Error")
+
+    def json(self) -> Any:
+        if self._invalid_json:
+            raise requests.JSONDecodeError("Expecting value", "<html>", 0)
+        return self._body
+
+
+def patch_get(monkeypatch: pytest.MonkeyPatch, result: Exception | FakeErrorResponse) -> None:
+    """Ersetzt requests.get: wirft die Exception oder liefert die vorbereitete Antwort."""
+
+    def fake_get(*args: Any, **kwargs: Any) -> FakeErrorResponse:
+        if isinstance(result, Exception):
+            raise result
+        return result
+
+    monkeypatch.setattr(requests, "get", fake_get)
+
+
+def test_fetch_page_timeout(monkeypatch: pytest.MonkeyPatch) -> None:
+    patch_get(monkeypatch, requests.Timeout())
+
+    with pytest.raises(ApiError, match="nicht innerhalb von 10 Sekunden"):
+        fetch_page("Java", "Köln", 25)
+
+
+def test_fetch_page_connect_timeout_counts_as_timeout(monkeypatch: pytest.MonkeyPatch) -> None:
+    # ConnectTimeout ist Timeout UND ConnectionError: muss als Timeout gemeldet werden
+    patch_get(monkeypatch, requests.ConnectTimeout())
+
+    with pytest.raises(ApiError, match="nicht innerhalb von 10 Sekunden"):
+        fetch_page("Java", "Köln", 25)
+
+
+def test_fetch_page_no_connection(monkeypatch: pytest.MonkeyPatch) -> None:
+    patch_get(monkeypatch, requests.ConnectionError())
+
+    with pytest.raises(ApiError, match="Internetverbindung"):
+        fetch_page("Java", "Köln", 25)
+
+
+def test_fetch_page_http_403_hints_at_api_change(monkeypatch: pytest.MonkeyPatch) -> None:
+    patch_get(monkeypatch, FakeErrorResponse(status_code=403))
+
+    with pytest.raises(ApiError, match="HTTP-Status 403.*API-Version"):
+        fetch_page("Java", "Köln", 25)
+
+
+def test_fetch_page_server_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    patch_get(monkeypatch, FakeErrorResponse(status_code=503))
+
+    with pytest.raises(ApiError, match="HTTP-Status 503.*später erneut"):
+        fetch_page("Java", "Köln", 25)
+
+
+def test_fetch_page_invalid_json(monkeypatch: pytest.MonkeyPatch) -> None:
+    patch_get(monkeypatch, FakeErrorResponse(invalid_json=True))
+
+    with pytest.raises(ApiFormatError, match="kein gültiges JSON"):
+        fetch_page("Java", "Köln", 25)
+
+
+def test_fetch_page_json_is_not_an_object(monkeypatch: pytest.MonkeyPatch) -> None:
+    patch_get(monkeypatch, FakeErrorResponse(body=["keine", "Antwort"]))
+
+    with pytest.raises(ApiFormatError, match="unerwartetes Format"):
+        fetch_page("Java", "Köln", 25)

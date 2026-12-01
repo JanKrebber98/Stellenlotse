@@ -4,12 +4,14 @@ from typing import Any
 
 import requests
 
+from job_search.errors import ApiError, ApiFormatError
 from job_search.models import Job, jobs_from_response
 
 BASE_URL = "https://rest.arbeitsagentur.de/jobboerse/jobsuche-service/pc/v6/jobs"
 HEADERS = {"X-API-Key": "jobboerse-jobsuche"}
 TIMEOUT_SECONDS = 10
 MAX_PAGES = 100  # Notbremse, falls die API nie eine "letzte Seite" meldet
+API_DOCS = "https://github.com/bundesAPI/jobsuche-api"
 
 
 def fetch_page(
@@ -24,15 +26,58 @@ def fetch_page(
     `params=` kodiert die Werte für die URL, Umlaute wie in "Düsseldorf"
     müssen also nicht von Hand umgewandelt werden.
     Die Parameternamen der API (was, wo, umkreis) sind deutsch und bleiben so.
+
+    Technische Fehler von requests werden in ApiError übersetzt, damit die CLI
+    eine verständliche Meldung statt eines Tracebacks zeigen kann.
     """
-    response = requests.get(
-        BASE_URL,
-        params={"was": query, "wo": location, "umkreis": radius_km, "page": page, "size": size},
-        headers=HEADERS,
-        timeout=TIMEOUT_SECONDS,
-    )
-    response.raise_for_status()
-    return response.json()
+    try:
+        response = requests.get(
+            BASE_URL,
+            params={"was": query, "wo": location, "umkreis": radius_km, "page": page, "size": size},
+            headers=HEADERS,
+            timeout=TIMEOUT_SECONDS,
+        )
+    # Reihenfolge wichtig: ConnectTimeout ist sowohl Timeout als auch ConnectionError
+    except requests.Timeout as error:
+        raise ApiError(
+            f"Die Jobsuche-API hat nicht innerhalb von {TIMEOUT_SECONDS} Sekunden geantwortet. "
+            "Bitte später erneut versuchen."
+        ) from error
+    except requests.ConnectionError as error:
+        raise ApiError(
+            "Die Jobsuche-API ist nicht erreichbar. Bitte die Internetverbindung prüfen."
+        ) from error
+    except requests.RequestException as error:
+        raise ApiError(f"Die Anfrage an die Jobsuche-API ist fehlgeschlagen: {error}") from error
+
+    try:
+        response.raise_for_status()
+    except requests.HTTPError as error:
+        raise ApiError(_http_error_message(response.status_code)) from error
+
+    try:
+        data = response.json()
+    except ValueError as error:  # requests.JSONDecodeError erbt von ValueError
+        raise ApiFormatError("Die Antwort der Jobsuche-API ist kein gültiges JSON.") from error
+    if not isinstance(data, dict):
+        raise ApiFormatError("Die Antwort der Jobsuche-API hat ein unerwartetes Format.")
+    result: dict[str, Any] = data
+    return result
+
+
+def _http_error_message(status_code: int) -> str:
+    """Baut eine Meldung mit Hinweis, was beim jeweiligen HTTP-Status zu tun ist."""
+    message = f"Die Jobsuche-API meldet HTTP-Status {status_code}."
+    if status_code in (401, 403, 404):
+        return (
+            f"{message} Vermutlich haben sich API-Version, Adresse oder API-Key geändert, "
+            f"siehe {API_DOCS}."
+        )
+    if status_code == 429:
+        return f"{message} Zu viele Anfragen, bitte kurz warten und erneut versuchen."
+    if status_code >= 500:
+        return f"{message} Problem auf Seiten der Arbeitsagentur, bitte später erneut versuchen."
+    return message
 
 
 def fetch_all_jobs(

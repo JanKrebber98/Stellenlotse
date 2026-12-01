@@ -3,6 +3,8 @@
 from dataclasses import dataclass
 from typing import Any
 
+from job_search.errors import ApiFormatError
+
 DETAIL_URL = "https://www.arbeitsagentur.de/jobsuche/jobdetail/{reference_number}"
 
 
@@ -30,16 +32,23 @@ def _location_from_json(data: dict[str, Any]) -> str | None:
 def job_from_json(data: dict[str, Any]) -> Job:
     """Wandelt eine Stelle aus der `ergebnisliste` in ein Job-Objekt um.
 
-    Pflichtfelder werden mit [] gelesen: Fehlt eins, gibt es einen KeyError.
+    Pflichtfelder werden mit [] gelesen. Fehlt eins, hat sich vermutlich das
+    Format der API geändert: Dann gibt es einen ApiFormatError mit dem Feldnamen.
     """
-    reference_number = data["referenznummer"]
-    return Job(
-        reference_number=reference_number,
-        title=data["stellenangebotsTitel"],
-        company=data["firma"],
-        location=_location_from_json(data),
-        url=DETAIL_URL.format(reference_number=reference_number),
-    )
+    try:
+        reference_number = data["referenznummer"]
+        return Job(
+            reference_number=reference_number,
+            title=data["stellenangebotsTitel"],
+            company=data["firma"],
+            location=_location_from_json(data),
+            url=DETAIL_URL.format(reference_number=reference_number),
+        )
+    except KeyError as error:
+        raise ApiFormatError(
+            f"Pflichtfeld '{error.args[0]}' fehlt in einer Stelle. "
+            "Hat sich das Format der Jobsuche-API geändert?"
+        ) from error
 
 
 def jobs_from_response(response: dict[str, Any]) -> list[Job]:

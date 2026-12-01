@@ -12,12 +12,13 @@ from pathlib import Path
 import psycopg
 from dotenv import load_dotenv
 
-from job_search.errors import ChannelNotFoundError, ConfigError
+from job_search.errors import ChannelNotFoundError, ConfigError, DatabaseError
 from job_search.models import Job
 
 # Die .env liegt im Repo-Wurzelordner (Stellenlotse/), zwei Ebenen über diesem Paket
 ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
 DEFAULT_CHANNEL = "Arbeitsagentur"
+CONNECT_TIMEOUT_SECONDS = 5
 
 
 def _require_env(name: str) -> str:
@@ -32,15 +33,28 @@ def connect(dbname: str | None = None) -> psycopg.Connection:
     """Baut eine Verbindung auf. Zugangsdaten kommen aus der .env, nie aus dem Code.
 
     `dbname` überschreibt POSTGRES_DB, z. B. für die Test-Datenbank.
+    Ist die Datenbank nicht erreichbar, gibt es einen DatabaseError mit Hinweis.
     """
     load_dotenv(ENV_FILE)
-    return psycopg.connect(
-        host=os.environ.get("POSTGRES_HOST", "localhost"),
-        port=int(os.environ.get("POSTGRES_PORT", "5432")),
-        dbname=dbname or _require_env("POSTGRES_DB"),
-        user=_require_env("POSTGRES_USER"),
-        password=_require_env("POSTGRES_PASSWORD"),
-    )
+    host = os.environ.get("POSTGRES_HOST", "localhost")
+    port = int(os.environ.get("POSTGRES_PORT", "5432"))
+    dbname = dbname or _require_env("POSTGRES_DB")
+    try:
+        return psycopg.connect(
+            host=host,
+            port=port,
+            dbname=dbname,
+            user=_require_env("POSTGRES_USER"),
+            password=_require_env("POSTGRES_PASSWORD"),
+            connect_timeout=CONNECT_TIMEOUT_SECONDS,
+        )
+    except psycopg.OperationalError as error:
+        # Nur die erste Zeile der Ursache, der Rest ist für Nutzer nicht hilfreich
+        reason = str(error).strip().splitlines()[0] if str(error).strip() else "unbekannt"
+        raise DatabaseError(
+            f"Keine Verbindung zur Datenbank '{dbname}' auf {host}:{port}. "
+            f"Läuft sie? (docker compose up -d) Ursache: {reason}"
+        ) from error
 
 
 def get_channel_id(conn: psycopg.Connection, name: str) -> int:

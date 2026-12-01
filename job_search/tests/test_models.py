@@ -3,6 +3,7 @@ from typing import Any
 
 import pytest
 
+from job_search.errors import ApiFormatError
 from job_search.models import Job, job_from_json, jobs_from_response
 
 LoadFixture = Callable[[str], dict[str, Any]]
@@ -51,8 +52,16 @@ def test_empty_locations_gives_none() -> None:
     assert job_from_json(data).location is None
 
 
-def test_missing_required_field_raises_keyerror() -> None:
+def test_missing_required_field_raises_format_error() -> None:
     data: dict[str, Any] = {"stellenangebotsTitel": "Titel", "firma": "Firma"}
 
-    with pytest.raises(KeyError):
+    # Die Meldung nennt das fehlende Feld, damit man weiß, was sich geändert hat
+    with pytest.raises(ApiFormatError, match="referenznummer"):
         job_from_json(data)
+
+
+def test_missing_field_in_response_raises_format_error() -> None:
+    response: dict[str, Any] = {"ergebnisliste": [{"referenznummer": "1", "firma": "Firma"}]}
+
+    with pytest.raises(ApiFormatError, match="stellenangebotsTitel"):
+        jobs_from_response(response)

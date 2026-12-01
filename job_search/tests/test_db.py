@@ -4,12 +4,13 @@ import psycopg
 import pytest
 
 from job_search.db import (
+    connect,
     get_channel_id,
     get_or_create_company,
     insert_job,
     save_jobs,
 )
-from job_search.errors import ChannelNotFoundError
+from job_search.errors import ChannelNotFoundError, DatabaseError
 from job_search.models import Job
 
 
@@ -124,3 +125,15 @@ def test_save_jobs_rolls_back_on_error(db_conn: psycopg.Connection) -> None:
         save_jobs(db_conn, [make_job("TEST-1"), broken])
 
     assert count_rows(db_conn, "SELECT count(*) FROM job WHERE reference_number = %s", "TEST-1") == 0
+
+
+def test_connect_without_database_raises_database_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Port 1: dort läuft garantiert keine Datenbank. Braucht kein Docker, und die .env
+    # bleibt unverändert, weil load_dotenv gesetzte Umgebungsvariablen nicht überschreibt.
+    monkeypatch.setenv("POSTGRES_HOST", "127.0.0.1")
+    monkeypatch.setenv("POSTGRES_PORT", "1")
+    # Windows wartet bei abgelehnter Verbindung bis zum Timeout: im Test kurz halten
+    monkeypatch.setattr("job_search.db.CONNECT_TIMEOUT_SECONDS", 1)
+
+    with pytest.raises(DatabaseError, match="docker compose up -d"):
+        connect()

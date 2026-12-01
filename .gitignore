@@ -46,3 +46,5 @@ pgdata/
 
 # SQL
 db/own_data.sql
+# CSV-Exporte des Jobsuche-Tools (python -m job_search ... --csv)
+job_search/*.csv

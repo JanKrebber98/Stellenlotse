@@ -8,7 +8,7 @@ import pytest
 from psycopg import sql
 
 from job_search.db import connect
-from job_search.errors import ConfigError
+from job_search.errors import JobSearchError
 
 FIXTURES_DIR = Path(__file__).parent / "fixtures"
 SQL_DIR = Path(__file__).resolve().parents[2] / "db"
@@ -41,7 +41,7 @@ def test_db() -> Iterator[str]:
     """
     try:
         admin = connect()
-    except (psycopg.OperationalError, ConfigError) as error:
+    except JobSearchError as error:  # ConfigError oder DatabaseError
         pytest.skip(f"Keine Datenbank erreichbar: {error}")
     admin.autocommit = True  # CREATE/DROP DATABASE geht nicht in einer Transaktion
     name = sql.Identifier(TEST_DB_NAME)
