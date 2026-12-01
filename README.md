@@ -36,6 +36,7 @@
 |---|---|
 | [`db/`](db/) | Schema (`schema.sql`), Testdaten (`test_data.sql`) und Auswertungsabfragen (`queries.sql`) |
 | [`job_search/`](job_search/README.md) | Python-Tool, das Stellen aus der Jobsuche-API der Arbeitsagentur in die Datenbank lädt |
+| [`reporting/`](reporting/README.md) | Python-Skript, das einen Wochenreport als Markdown erzeugt |
 
 ## Datenmodell
 
