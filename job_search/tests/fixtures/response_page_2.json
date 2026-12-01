@@ -1,0 +1,692 @@
+{
+  "ergebnisliste" : [ {
+    "stellenangebotsart" : "SELBSTAENDIGKEIT",
+    "stellenangebotsTitel" : "C# Entwickler:in",
+    "arbeitszeitVollzeit" : true,
+    "eintrittszeitraum" : {
+      "von" : "2026-11-23"
+    },
+    "verguetungsangabe" : "KEINE_ANGABEN",
+    "vertragsdauer" : "KEINE_ANGABE",
+    "stellenlokationen" : [ {
+      "adresse" : {
+        "strasse" : "Graf-Adolf-Str.",
+        "hausnummer" : "67",
+        "plz" : "40210",
+        "ort" : "Düsseldorf",
+        "region" : "NORDRHEIN_WESTFALEN",
+        "land" : "DEUTSCHLAND"
+      },
+      "breite" : 51.2189116,
+      "laenge" : 6.7866524
+    } ],
+    "homeofficemoeglich" : true,
+    "homeofficetyp" : "NACH_VEREINBARUNG",
+    "veroeffentlichungszeitraum" : {
+      "von" : "2026-11-02"
+    },
+    "datumErsteVeroeffentlichung" : "2025-01-27",
+    "aenderungsdatum" : "2026-11-02T10:41:18.132",
+    "hauptberuf" : "Informatiker/in",
+    "alternativBeruf1" : "Anwendungsprogrammierer/in",
+    "firma" : "alfatraining Bildungszentrum GmbH",
+    "arbeitgeberKundennummerHash" : "B1uI-VVbWW1P5U3F8Dc8FWLNlcfpehFSi__pNJ8EbIo=",
+    "referenznummer" : "10000-1183202223-S",
+    "entfernung" : 2,
+    "alleBerufe" : [ "Informatiker/in", "Anwendungsprogrammierer/in" ]
+  }, {
+    "stellenangebotsart" : "ARBEIT",
+    "stellenangebotsTitel" : "(Junior) Full Stack Entwickler (m/w/d) Ferienwohnungen",
+    "quereinstiegGeeignet" : false,
+    "arbeitszeitVollzeit" : true,
+    "eintrittszeitraum" : {
+      "von" : "2026-12-01"
+    },
+    "verguetungsangabe" : "KEINE_ANGABEN",
+    "vertragsdauer" : "KEINE_ANGABE",
+    "istGeringfuegigeBeschaeftigung" : false,
+    "stellenlokationen" : [ {
+      "adresse" : {
+        "strasse" : "Heinrich-Heine-Allee 53",
+        "plz" : "40213",
+        "ort" : "Düsseldorf",
+        "region" : "NORDRHEIN_WESTFALEN",
+        "land" : "DEUTSCHLAND"
+      },
+      "breite" : 51.224915088001,
+      "laenge" : 6.776875335
+    } ],
+    "veroeffentlichungszeitraum" : {
+      "von" : "2026-11-13"
+    },
+    "datumErsteVeroeffentlichung" : "2026-11-13",
+    "aenderungsdatum" : "2026-11-17T07:19:16.949",
+    "hauptberuf" : "Fullstack-Entwickler/in",
+    "firma" : "CHECK24 Services Personal GmbH",
+    "arbeitgeberKundennummerHash" : "ATlvyTemXbegu9lQNQ29igPMUF9O2QuFjimoEWazx40=",
+    "referenznummer" : "20208-f5f44abe209e4925904-S",
+    "entfernung" : 3,
+    "alleBerufe" : [ "Fullstack-Entwickler/in" ]
+  }, {
+    "stellenangebotsart" : "ARBEIT",
+    "stellenangebotsTitel" : "KI-Entwickler (m/w/d)",
+    "arbeitszeitSchichtNachtWochenende" : false,
+    "arbeitszeitTeilzeitAbend" : false,
+    "arbeitszeitTeilzeitNachmittag" : false,
+    "arbeitszeitTeilzeitVormittag" : false,
+    "arbeitszeitTeilzeitFlexibel" : false,
+    "arbeitszeitVollzeit" : true,
+    "eintrittszeitraum" : {
+      "von" : "2026-08-12"
+    },
+    "verguetungsangabe" : "JAHRESGEHALT",
+    "artDerVerguetung" : "GEHALTSSPANNE",
+    "gehaltsspanneVon" : 65000.0,
+    "gehaltsspanneBis" : 80000.0,
+    "vertragsdauer" : "UNBEFRISTET",
+    "stellenlokationen" : [ {
+      "adresse" : {
+        "strasse" : "Am Seestern",
+        "hausnummer" : "8",
+        "plz" : "40547",
+        "ort" : "Düsseldorf",
+        "region" : "NORDRHEIN_WESTFALEN",
+        "land" : "DEUTSCHLAND"
+      },
+      "breite" : 51.242652,
+      "laenge" : 6.737265
+    } ],
+    "veroeffentlichungszeitraum" : {
+      "von" : "2026-08-11"
+    },
+    "datumErsteVeroeffentlichung" : "2026-08-11",
+    "aenderungsdatum" : "2026-11-04T14:54:40.915",
+    "hauptberuf" : "KI-Engineer",
+    "firma" : "APO Data-Service GmbH",
+    "arbeitgeberKundennummerHash" : "5c_OT9oEqtosd7XbD5KFwR6qcVXmOdyIV0YuzqfuMpI=",
+    "referenznummer" : "10001-1003525726-S",
+    "entfernung" : 6,
+    "alleBerufe" : [ "KI-Engineer" ]
+  }, {
+    "stellenangebotsart" : "ARBEIT",
+    "stellenangebotsTitel" : "Low-Code-Entwickler  (m/w/d)",
+    "arbeitszeitSchichtNachtWochenende" : false,
+    "arbeitszeitTeilzeitAbend" : false,
+    "arbeitszeitTeilzeitNachmittag" : false,
+    "arbeitszeitTeilzeitVormittag" : false,
+    "arbeitszeitTeilzeitFlexibel" : false,
+    "arbeitszeitVollzeit" : true,
+    "eintrittszeitraum" : {
+      "von" : "2026-10-14"
+    },
+    "verguetungsangabe" : "KEINE_ANGABEN",
+    "vertragsdauer" : "UNBEFRISTET",
+    "stellenlokationen" : [ {
+      "adresse" : {
+        "ort" : "Düsseldorf",
+        "region" : "NORDRHEIN_WESTFALEN",
+        "land" : "DEUTSCHLAND"
+      },
+      "breite" : 51.2383035,
+      "laenge" : 6.8172724
+    } ],
+    "veroeffentlichungszeitraum" : {
+      "von" : "2026-01-02"
+    },
+    "datumErsteVeroeffentlichung" : "2026-01-02",
+    "aenderungsdatum" : "2026-10-14T13:52:49.104",
+    "hauptberuf" : "Fachinformatiker/in - Anwendungsentwicklung",
+    "firma" : "Aschert & Bohrmann GmbH",
+    "arbeitgeberKundennummerHash" : "vC4ZpZ7AYtMaeR5tVw94XkMXmRrFOf8J-fkhd1Y1Y2I=",
+    "referenznummer" : "10001-1002355360-S",
+    "entfernung" : 1,
+    "alleBerufe" : [ "Fachinformatiker/in - Anwendungsentwicklung" ]
+  }, {
+    "stellenangebotsart" : "ARBEIT",
+    "stellenangebotsTitel" : "Entwickler Embedded Systems (m/w/d)",
+    "quereinstiegGeeignet" : false,
+    "arbeitszeitVollzeit" : true,
+    "eintrittszeitraum" : {
+      "von" : "2026-11-13"
+    },
+    "verguetungsangabe" : "JAHRESGEHALT",
+    "artDerVerguetung" : "GEHALTSSPANNE",
+    "gehaltsspanneVon" : 50000.0,
+    "gehaltsspanneBis" : 80000.0,
+    "vertragsdauer" : "KEINE_ANGABE",
+    "istGeringfuegigeBeschaeftigung" : false,
+    "stellenlokationen" : [ {
+      "adresse" : {
+        "plz" : "42103",
+        "ort" : "Wuppertal",
+        "region" : "NORDRHEIN_WESTFALEN",
+        "land" : "DEUTSCHLAND"
+      },
+      "breite" : 51.255343893,
+      "laenge" : 7.144894813
+    } ],
+    "chiffrenummer" : "VA43-67242-W",
+    "veroeffentlichungszeitraum" : {
+      "von" : "2026-11-13"
+    },
+    "datumErsteVeroeffentlichung" : "2026-11-13",
+    "aenderungsdatum" : "2026-11-13T07:46:21.314",
+    "hauptberuf" : "Embedded-Systems-Entwickler/in",
+    "alternativBeruf1" : "Ingenieur/in - Elektrotechnik",
+    "firma" : "FERCHAU GmbH Niederlassung Wuppertal",
+    "arbeitgeberKundennummerHash" : "J6ujHQy7-er5BIgUw5KI7pFjhdFxoILhEbwwibsBn6w=",
+    "referenznummer" : "12265-350575_JB5297631-S",
+    "entfernung" : 23,
+    "alleBerufe" : [ "Embedded-Systems-Entwickler/in", "Ingenieur/in - Elektrotechnik" ]
+  } ],
+  "maxErgebnisse" : 109,
+  "page" : 2,
+  "size" : 5,
+  "woOutput" : {
+    "bereinigterOrt" : "Düsseldorf",
+    "suchmodus" : "UMKREISSUCHE",
+    "koordinaten" : [ {
+      "lat" : 51.22884715,
+      "lon" : 6.81698945
+    } ]
+  },
+  "facetten" : {
+    "verguetung" : {
+      "counts" : {
+        "jahr" : 19
+      },
+      "maxCount" : 109
+    },
+    "befristung" : {
+      "counts" : {
+        "1" : 5,
+        "2" : 74,
+        "3" : 30
+      },
+      "maxCount" : 109
+    },
+    "externestellenboersen" : {
+      "counts" : {
+        "false" : 91,
+        "true" : 18
+      },
+      "maxCount" : 109
+    },
+    "behinderung" : {
+      "counts" : {
+        "false" : 72
+      },
+      "maxCount" : 109
+    },
+    "berufsfeld" : {
+      "counts" : {
+        "Elektrotechnik" : 2,
+        "Energietechnik" : 1,
+        "IT-Netzwerktechnik, -Administration, -Organisation" : 7,
+        "Informatik" : 38,
+        "Lagerwirtschaft, Post und Zustellung, Güterumschlag" : 2,
+        "Maschinenbau- und Betriebstechnik" : 2,
+        "Mathematik und Statistik" : 1,
+        "Mechatronik und Automatisierungstechnik" : 3,
+        "Metallbearbeitung" : 2,
+        "Physik" : 1,
+        "Softwareentwicklung und Programmierung" : 44,
+        "Technische Forschung und Entwicklung" : 1,
+        "Technische Mediengestaltung" : 1,
+        "Technische Produktionsplanung und -steuerung" : 1,
+        "Technisches Zeichnen, Konstruktion und Modellbau" : 1,
+        "Textiltechnik und -produktion" : 1,
+        "Werbung und Marketing" : 1
+      },
+      "maxCount" : 109
+    },
+    "pav" : {
+      "counts" : {
+        "false" : 88,
+        "true" : 21
+      },
+      "maxCount" : 109
+    },
+    "topberuf" : {
+      "counts" : {
+        "SPS-Ingenieur/in" : 11,
+        "IT-Entwickler/in (Weiterbildung/Ausbildung)" : 9,
+        "Fullstack-Entwickler/in" : 9,
+        "Backend-Entwickler/in" : 7,
+        "SPS-Fachkraft" : 13,
+        "Softwareentwickler/in" : 24,
+        "Anwendungsprogrammierer/in" : 7,
+        "Frontend-Entwickler/in" : 3,
+        "Embedded-Systems-Entwickler/in" : 5,
+        "ERP-Anwendungsentwickler/in" : 4,
+        "Fachkraft - Automatisierungstechnik" : 4,
+        "Techniker/in - Elektrotechnik (Automatisierungstechnik)/Bachelor Professional in Technik" : 5,
+        "Informatiker/in" : 7,
+        "Fachinformatiker/in - Anwendungsentwicklung" : 5,
+        "Ingenieur/in - Mechatronik" : 3,
+        "Ingenieur/in - Automatisierungstechnik" : 3,
+        "Ingenieur/in - Elektrotechnik" : 4
+      },
+      "scores" : {
+        "SPS-Ingenieur/in" : 498755,
+        "IT-Entwickler/in (Weiterbildung/Ausbildung)" : 444585,
+        "Fullstack-Entwickler/in" : 292071,
+        "Backend-Entwickler/in" : 268804,
+        "SPS-Fachkraft" : 255852,
+        "Softwareentwickler/in" : 177003,
+        "Anwendungsprogrammierer/in" : 113771,
+        "Frontend-Entwickler/in" : 82535,
+        "Embedded-Systems-Entwickler/in" : 82220,
+        "ERP-Anwendungsentwickler/in" : 57265,
+        "Fachkraft - Automatisierungstechnik" : 44285,
+        "Techniker/in - Elektrotechnik (Automatisierungstechnik)/Bachelor Professional in Technik" : 21710,
+        "Informatiker/in" : 12368,
+        "Fachinformatiker/in - Anwendungsentwicklung" : 11879,
+        "Ingenieur/in - Mechatronik" : 8529,
+        "Ingenieur/in - Automatisierungstechnik" : 6009,
+        "Ingenieur/in - Elektrotechnik" : 1821
+      },
+      "maxCount" : 109
+    },
+    "arbeitsort" : {
+      "counts" : {
+        "Solingen" : 6,
+        "Neuss" : 4,
+        "Meerbusch" : 1,
+        "Kaarst" : 2,
+        "Mönchengladbach" : 4,
+        "Remscheid" : 1,
+        "Dormagen" : 1,
+        "Essen, Ruhr" : 3,
+        "Krefeld" : 3,
+        "Düsseldorf" : 60,
+        "Velbert" : 2,
+        "Willich" : 3,
+        "Hilden" : 1,
+        "Heiligenhaus bei Velbert" : 4,
+        "Langenfeld (Rheinland)" : 3,
+        "Leverkusen" : 5,
+        "Duisburg" : 3,
+        "Wuppertal" : 8
+      },
+      "maxCount" : 109
+    },
+    "ausbildungsart" : {
+      "counts" : {
+        "0" : 1
+      },
+      "maxCount" : 109
+    },
+    "veroeffentlichtseit" : {
+      "counts" : {
+        "0" : 2,
+        "1" : 2,
+        "14" : 24,
+        "28" : 34,
+        "7" : 13,
+        "alle" : 109
+      },
+      "maxCount" : 109
+    },
+    "schulbildung" : {
+      "counts" : {
+        "0" : 106,
+        "1" : 106,
+        "11" : 106,
+        "12" : 106,
+        "2" : 106,
+        "3" : 107,
+        "4" : 107,
+        "5" : 107,
+        "6" : 109
+      },
+      "maxCount" : 109
+    },
+    "arbeitsort_plz" : {
+      "counts" : {
+        "01069" : 1,
+        "10117" : 1,
+        "10247" : 6,
+        "13509" : 1,
+        "20097" : 8,
+        "20148" : 1,
+        "20457" : 1,
+        "22085" : 1,
+        "24107" : 1,
+        "28195" : 1,
+        "28309" : 1,
+        "29345" : 2,
+        "30159" : 1,
+        "30173" : 6,
+        "32052" : 1,
+        "32756" : 1,
+        "33330" : 1,
+        "33602" : 1,
+        "33609" : 1,
+        "34117" : 1,
+        "34127" : 2,
+        "40210" : 10,
+        "40211" : 1,
+        "40212" : 3,
+        "40213" : 7,
+        "40217" : 3,
+        "40221" : 3,
+        "40231" : 2,
+        "40468" : 2,
+        "40470" : 1,
+        "40472" : 2,
+        "40476" : 6,
+        "40547" : 1,
+        "40549" : 6,
+        "40597" : 1,
+        "40670" : 1,
+        "40724" : 1,
+        "40764" : 3,
+        "41066" : 1,
+        "41069" : 1,
+        "41238" : 2,
+        "41460" : 1,
+        "41468" : 1,
+        "41539" : 1,
+        "41564" : 1,
+        "42103" : 2,
+        "42105" : 1,
+        "42111" : 1,
+        "42549" : 2,
+        "42579" : 4,
+        "42651" : 1,
+        "42699" : 4,
+        "42857" : 1,
+        "44141" : 2,
+        "44263" : 1,
+        "44787" : 7,
+        "44879" : 2,
+        "45127" : 1,
+        "45219" : 1,
+        "46399" : 2,
+        "46483" : 1,
+        "47058" : 2,
+        "47059" : 1,
+        "47829" : 2,
+        "47877" : 1,
+        "48143" : 1,
+        "48155" : 1,
+        "50170" : 1,
+        "50321" : 1,
+        "50354" : 1,
+        "50667" : 1,
+        "50668" : 2,
+        "50672" : 1,
+        "50676" : 1,
+        "50933" : 1,
+        "50996" : 1,
+        "51371" : 1,
+        "51379" : 2,
+        "52066" : 2,
+        "52349" : 1,
+        "53111" : 1,
+        "57078" : 1,
+        "58509" : 2,
+        "59872" : 1,
+        "60313" : 1,
+        "60322" : 5,
+        "60329" : 2,
+        "65760" : 3,
+        "68161" : 1,
+        "68165" : 1,
+        "70173" : 2,
+        "70174" : 6,
+        "70565" : 2,
+        "70629" : 1,
+        "76133" : 7,
+        "80331" : 1,
+        "80636" : 1,
+        "80637" : 6,
+        "80639" : 2,
+        "80687" : 1,
+        "90439" : 2,
+        "90489" : 6
+      },
+      "maxCount" : 109
+    },
+    "arbeitgeber" : {
+      "counts" : {
+        "AGENA GmbH" : 1,
+        "APO Data-Service GmbH" : 1,
+        "Alfons Mangement UG (haftungsbeschränkt)" : 1,
+        "Aschert & Bohrmann GmbH" : 1,
+        "BESTpro Personalkonzepte GmbH" : 1,
+        "BKS GmbH" : 1,
+        "Bechtle AG" : 1,
+        "Brunel GmbH NL Wuppertal" : 4,
+        "CHECK24 Services Personal GmbH" : 3,
+        "Creativ Personaldienstleistungen GmbH" : 1,
+        "DIS AG Niederlassung Düsseldorf" : 1,
+        "DIS AG Perm" : 1,
+        "Dücker conveyor systems GmbH" : 2,
+        "EY Consulting GmbH" : 1,
+        "Enerthing GmbH" : 1,
+        "FERCHAU GmbH Niederlassung Düsseldorf" : 2,
+        "FERCHAU GmbH Niederlassung Wuppertal" : 2,
+        "FINOVESTA GmbH" : 2,
+        "Gebrüder Stuhr GmbH" : 1,
+        "HERMOS AG" : 1,
+        "Handelsblatt GmbH" : 1,
+        "Hays AG" : 1,
+        "Hays Professional Solutions GmbH" : 2,
+        "Hedalis GmbH" : 1,
+        "IBB DV-Systems GmbH" : 1,
+        "INDUVARO GmbH Niederlassung Köln" : 1,
+        "ING-Intelligent eNergy Group GmbH" : 1,
+        "Ideenkraftwerk GmbH" : 2,
+        "Intercon Solutions GmbH" : 1,
+        "K4S GmbH" : 2,
+        "KA Resources" : 3,
+        "KNDS Deutschland Tracks GmbH" : 1,
+        "L&_P Elektroautomatisations GmbH" : 1,
+        "Leasotec GmbH" : 1,
+        "Luther Rechtsanwaltsgesellschaft mbH" : 1,
+        "Michael Page Zeitarbeit GmbH" : 1,
+        "Oehmichen & Bürgers Industrieplanung GmbH" : 2,
+        "PTA" : 1,
+        "PTA GmbH" : 1,
+        "Personalhaus Bielefeld GmbH & Co. KG" : 1,
+        "Primegate Consulting GmbH" : 2,
+        "Prodware Deutschland AG" : 1,
+        "Profi Talent Recruitment UG PTR" : 1,
+        "Provinzial" : 1,
+        "REMSA GmbH" : 1,
+        "Randstad Digital" : 2,
+        "Rechenzentrum der Finanzverwaltung NRW" : 1,
+        "Rheinmetall AG" : 4,
+        "Scheidt & Bachmann GmbH" : 2,
+        "TARGOBANK AG" : 2,
+        "TPK Solutions GmbH" : 1,
+        "VISION Consulting GmbH" : 1,
+        "Vodafone GmbH" : 2,
+        "WISAG Job & Karriere GmbH & Co. KG" : 1,
+        "Wilh.Schlechtendahl & Söhne GmbH & Co.KG" : 4,
+        "Wittker + Partners GmbH Krefeld" : 6,
+        "ZOXS" : 1,
+        "alfatraining Bildungszentrum GmbH" : 6,
+        "avivar experts GmbH" : 1,
+        "dxm GmbH & Co. KG" : 3,
+        "ecotel communication ag" : 2,
+        "item Industrietechnik GmbH" : 4,
+        "workflat Personalservice GmbH" : 1,
+        "zollsoft GmbH    " : 4
+      },
+      "maxCount" : 109
+    },
+    "beruf" : {
+      "counts" : {
+        "Anwendungsprogrammierer/in" : 7,
+        "Backend-Entwickler/in" : 7,
+        "Business-Analyst/in" : 1,
+        "CNC-Fachkraft/NC-Anwendungsfachmann/-frau" : 2,
+        "Data Engineer" : 1,
+        "Datenbankentwickler/in" : 2,
+        "E-Marketing-Entwickler/in" : 1,
+        "ERP-Anwendungsentwickler/in" : 4,
+        "Elektroniker/in - Automatisierungstechnik" : 1,
+        "Elektroniker/in - Automatisierungstechnik (Handwerk)" : 1,
+        "Elektroniker/in - Betriebstechnik" : 1,
+        "Elektroniker/in - Energie- und Gebäudetechnik" : 1,
+        "Embedded-Systems-Entwickler/in" : 5,
+        "Entwickler/in - Datenvisualisierung" : 1,
+        "Entwickler/in Digitale Medien" : 2,
+        "Entwicklungstechniker/in" : 1,
+        "Fachinformatiker/in - Anwendungsentwicklung" : 5,
+        "Fachkraft - Automatisierungstechnik" : 4,
+        "Fachkraft - Lagerlogistik" : 2,
+        "Fachkraft - Lagerwirtschaft" : 1,
+        "Fachkraft - Logistik/Materialwirtschaft" : 1,
+        "Fachkraft - Metalltechnik - Montagetechnik" : 1,
+        "Fachkraft - Metalltechnik - Zerspanungstechnik" : 1,
+        "Fachwirt/in - Marketing/Bachelor Professional in Marketing" : 1,
+        "Fintech-Entwickler/in" : 1,
+        "Frontend-Entwickler/in" : 3,
+        "Fullstack-Entwickler/in" : 9,
+        "IT-Administrator/in" : 1,
+        "IT-Entwickler/in (Weiterbildung/Ausbildung)" : 9,
+        "Inbetriebnahmeingenieur/in" : 1,
+        "Industriemeister/in - Elektrotechnik (Mess-, Steuerungs- und Regelungstechnik)" : 1,
+        "Informatiker/in" : 7,
+        "Ingenieur/in - Automatisierungstechnik" : 3,
+        "Ingenieur/in - Elektrotechnik" : 4,
+        "Ingenieur/in - Maschinenbau" : 2,
+        "Ingenieur/in - Mechatronik" : 3,
+        "Ingenieur/in - technische Gebäudeausrüstung" : 1,
+        "Interfacedesigner/in" : 1,
+        "KI-Engineer" : 2,
+        "Konstruktionstechniker/in" : 1,
+        "Machine Learning Engineer" : 1,
+        "Maschinen- und Anlagenführer/in (ohne Angabe des Schwerpunkts)" : 1,
+        "Mathematiker/in" : 1,
+        "Mathematisch-technische/r Softwareentwickler/in" : 1,
+        "Mobile Developer" : 1,
+        "Montagemechaniker/in, Anlagenmonteur/in" : 2,
+        "Montierer/in" : 1,
+        "Performance-Marketing-Manager/in" : 1,
+        "Qualitätsmanager/in" : 1,
+        "Rissprüfer/in" : 1,
+        "SPS-Fachkraft" : 13,
+        "SPS-Ingenieur/in" : 11,
+        "Software-Architect" : 1,
+        "Softwareentwickler/in" : 24,
+        "Systemprogrammierer/in" : 1,
+        "Techniker/in - Elektrotechnik (Automatisierungstechnik)/Bachelor Professional in Technik" : 5,
+        "Techniker/in - Textiltechnik (Webereitechnik)" : 1,
+        "Technische/r Assistent/in - Automatisierungstechnik" : 1,
+        "Vorarbeiter/in - Sanitär-, Heizungs- und Klimatechnik" : 1,
+        "Wartungs- und Servicetechniker/in - Maschinenbau" : 1,
+        "Web Developer" : 2,
+        "Webdesigner/in" : 1,
+        "Werkstoffprüfer/in - Metalltechnik" : 1
+      },
+      "maxCount" : 109
+    },
+    "homeoffice" : {
+      "counts" : {
+        "prozentual" : 2,
+        "nv_false" : 2,
+        "nv_true" : 16
+      },
+      "maxCount" : 109
+    },
+    "angebotsart" : {
+      "counts" : {
+        "1" : 97,
+        "2" : 6,
+        "34" : 5,
+        "4" : 1
+      },
+      "maxCount" : 109
+    },
+    "ausbildungsverguetung" : {
+      "counts" : {
+        "monat" : 1
+      },
+      "maxCount" : 109
+    },
+    "branche" : {
+      "counts" : {
+        "1" : 6,
+        "11" : 20,
+        "13" : 13,
+        "15" : 5,
+        "16" : 1,
+        "18" : 1,
+        "27" : 4,
+        "28" : 26,
+        "29" : 2,
+        "3" : 2,
+        "4" : 6,
+        "5" : 1,
+        "6" : 2,
+        "9" : 2
+      },
+      "maxCount" : 109
+    },
+    "quereinstieg" : {
+      "counts" : {
+        "false" : 102,
+        "true" : 7
+      },
+      "maxCount" : 109
+    },
+    "arbeitszeit" : {
+      "counts" : {
+        "snw" : 4,
+        "tz" : 5,
+        "vz" : 98
+      },
+      "maxCount" : 109
+    },
+    "eintrittsdatum" : {
+      "counts" : {
+        "10_01_01-now" : 93,
+        "26_11_01-26_12_01" : 64,
+        "26_12_01-27_01_01" : 6,
+        "27_08_01-27_09_01" : 2
+      },
+      "maxCount" : 109
+    },
+    "zeitarbeit" : {
+      "counts" : {
+        "false" : 88,
+        "true" : 21
+      },
+      "maxCount" : 109
+    },
+    "topberufsfeld" : {
+      "counts" : {
+        "Softwareentwicklung und Programmierung" : 44,
+        "Informatik" : 38,
+        "IT-Netzwerktechnik, -Administration, -Organisation" : 7,
+        "Mathematik und Statistik" : 1,
+        "Textiltechnik und -produktion" : 1,
+        "Technische Mediengestaltung" : 1,
+        "Physik" : 1,
+        "Technische Forschung und Entwicklung" : 1,
+        "Mechatronik und Automatisierungstechnik" : 3,
+        "Technisches Zeichnen, Konstruktion und Modellbau" : 1,
+        "Werbung und Marketing" : 1
+      },
+      "scores" : {
+        "Softwareentwicklung und Programmierung" : 321013,
+        "Informatik" : 120974,
+        "IT-Netzwerktechnik, -Administration, -Organisation" : 5218,
+        "Mathematik und Statistik" : 4602,
+        "Textiltechnik und -produktion" : 861,
+        "Technische Mediengestaltung" : 744,
+        "Physik" : 575,
+        "Technische Forschung und Entwicklung" : 339,
+        "Mechatronik und Automatisierungstechnik" : 210,
+        "Technisches Zeichnen, Konstruktion und Modellbau" : 41,
+        "Werbung und Marketing" : 26
+      },
+      "maxCount" : 109
+    }
+  }
+}
