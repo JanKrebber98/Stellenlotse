@@ -30,6 +30,13 @@
 
    Mit `docker compose down -v` wird zusätzlich das Daten-Volume gelöscht.
 
+## Teilprojekte
+
+| Ordner | Inhalt |
+|---|---|
+| [`db/`](db/) | Schema (`schema.sql`), Testdaten (`test_data.sql`) und Auswertungsabfragen (`queries.sql`) |
+| [`job_search/`](job_search/README.md) | Python-Tool, das Stellen aus der Jobsuche-API der Arbeitsagentur in die Datenbank lädt |
+
 ## Datenmodell
 
 ```mermaid
