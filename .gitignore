@@ -24,7 +24,6 @@ coverage/
 # IDE / Editor
 .vscode/*
 !.vscode/extensions.json
-!.vscode/settings.json
 .idea/
 *.swp
 *.iml
@@ -46,4 +45,6 @@ pgdata/
 
 
 # SQL
-db/eigene_daten.sql
+db/own_data.sql
+# CSV-Exporte des Jobsuche-Tools (python -m job_search ... --csv)
+job_search/*.csv
