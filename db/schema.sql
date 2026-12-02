@@ -1,5 +1,5 @@
-DROP TABLE IF EXISTS application, contact, job, channel, role_category, company CASCADE;
-DROP TYPE IF EXISTS application_status;
+DROP TABLE IF EXISTS webhook_event, application, contact, job, channel, role_category, company CASCADE;
+DROP TYPE IF EXISTS application_status, forward_status;
 
 CREATE TYPE application_status AS ENUM (
   'planned',
@@ -78,3 +78,28 @@ CREATE INDEX ON job (role_category_id);
 CREATE INDEX ON contact (company_id);
 CREATE INDEX ON application (job_id);
 CREATE INDEX ON application (contact_id);
+
+-- Empfangene Webhooks (Projekt 8). Jeder Webhook wird hier gespeichert, bevor er
+-- verarbeitet und an den Mock-Service weitergeleitet wird.
+CREATE TYPE forward_status AS ENUM (
+  'pending',    -- Weiterleitung läuft noch
+  'forwarded',  -- erfolgreich weitergeleitet
+  'failed'      -- nach allen Versuchen gescheitert
+);
+
+CREATE TABLE webhook_event (
+  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  -- Vom Absender vergebene id. UNIQUE macht den Empfang idempotent:
+  -- Ein doppelt gesendeter Webhook wird erkannt und nicht noch einmal verarbeitet.
+  event_id UUID NOT NULL UNIQUE,
+  payload JSONB NOT NULL,
+  application_id BIGINT REFERENCES application(id) ON DELETE SET NULL,
+  forward_status forward_status NOT NULL DEFAULT 'pending',
+  forward_attempts INTEGER NOT NULL DEFAULT 0,
+  last_error TEXT,
+  received_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  forwarded_at TIMESTAMPTZ,
+  CONSTRAINT forward_attempts_not_negative CHECK (forward_attempts >= 0)
+);
+
+CREATE INDEX ON webhook_event (application_id);

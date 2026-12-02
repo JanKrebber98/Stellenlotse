@@ -68,6 +68,42 @@ public class JobRepository {
                 .optional();
     }
 
+    /**
+     * id der Stelle mit diesem Titel bei dieser Firma (Groß-/Kleinschreibung egal);
+     * legt sie an, falls es sie noch nicht gibt. Für Webhooks, die eine Bewerbung melden.
+     *
+     * Titel sind in job nicht UNIQUE, deshalb erst suchen, dann anlegen. Das läuft in der
+     * Transaktion des Aufrufers.
+     */
+    public long findOrCreate(long companyId, String title, String location, Long channelId) {
+        Optional<Long> existing = jdbc.sql("""
+                        SELECT id FROM job
+                        WHERE company_id = :companyId AND lower(title) = lower(:title)
+                        ORDER BY id
+                        LIMIT 1
+                        """)
+                .param("companyId", companyId)
+                .param("title", title.trim())
+                .query(Long.class)
+                .optional();
+        if (existing.isPresent()) {
+            return existing.get();
+        }
+        Map<String, Object> params = new HashMap<>();
+        params.put("companyId", companyId);
+        params.put("title", title.trim());
+        params.put("location", location == null || location.isBlank() ? null : location.trim());
+        params.put("channelId", channelId);
+        return jdbc.sql("""
+                        INSERT INTO job (company_id, channel_id, title, location)
+                        VALUES (:companyId, :channelId, :title, :location)
+                        RETURNING id
+                        """)
+                .params(params)
+                .query(Long.class)
+                .single();
+    }
+
     /** WHERE-Teil und die zugehörigen Parameter. */
     record Where(String sql, Map<String, Object> params) {}
 

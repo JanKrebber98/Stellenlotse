@@ -4,7 +4,7 @@
 -- Kann beliebig oft ausgeführt werden: leert vorher alle Tabellen.
 -- Reihenfolge: schema.sql -> test_data.sql -> (optional) own_data.sql
 
-TRUNCATE application, contact, job, channel, role_category, company RESTART IDENTITY CASCADE;
+TRUNCATE webhook_event, application, contact, job, channel, role_category, company RESTART IDENTITY CASCADE;
 
 -- Kanäle (Dropdown-Werte)
 INSERT INTO channel (name) VALUES

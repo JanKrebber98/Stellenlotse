@@ -79,3 +79,25 @@ Table application {
     contact_id
   }
 }
+
+Enum forward_status {
+  pending
+  forwarded
+  failed
+}
+
+Table webhook_event {
+  id bigint [pk, increment]
+  event_id uuid [not null, unique, note: 'Idempotenz: doppelte Webhooks werden erkannt']
+  payload jsonb [not null]
+  application_id bigint [ref: > application.id, note: 'ON DELETE SET NULL']
+  forward_status forward_status [not null, default: 'pending']
+  forward_attempts integer [not null, default: 0]
+  last_error text
+  received_at timestamptz [not null, default: `now()`]
+  forwarded_at timestamptz
+
+  Indexes {
+    application_id
+  }
+}

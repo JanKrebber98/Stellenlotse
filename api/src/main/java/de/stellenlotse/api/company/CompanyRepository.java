@@ -64,6 +64,22 @@ public class CompanyRepository {
                 .optional();
     }
 
+    /**
+     * id der Firma mit diesem Namen; legt sie an, falls es sie noch nicht gibt.
+     * Das "leere" Update sorgt dafür, dass RETURNING auch bei vorhandener Firma eine Zeile
+     * liefert (mit DO NOTHING käme keine zurück). Gleicher Trick wie in job_search/db.py.
+     */
+    public long findOrCreateByName(String name) {
+        return jdbc.sql("""
+                        INSERT INTO company (name) VALUES (:name)
+                        ON CONFLICT (name) DO UPDATE SET name = EXCLUDED.name
+                        RETURNING id
+                        """)
+                .param("name", name.trim())
+                .query(Long.class)
+                .single();
+    }
+
     public boolean deleteById(long id) {
         return jdbc.sql("DELETE FROM company WHERE id = :id").param("id", id).update() == 1;
     }
