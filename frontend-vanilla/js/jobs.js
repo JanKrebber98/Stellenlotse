@@ -3,6 +3,7 @@
 import { createApplication, searchJobs } from './api.js';
 import { JOBS_PAGE_SIZE } from './config.js';
 import { clearState, el, showEmpty, showError, showLoading, toast } from './dom.js';
+import { jobLink } from './links.js';
 
 const form = document.getElementById('job-search');
 const stateBox = document.getElementById('jobs-state');
@@ -67,10 +68,7 @@ function renderJobs({ items, page, totalItems, totalPages }) {
   clearState(stateBox);
 
   const rows = items.map((job) => el('tr', {},
-    el('td', {},
-      // Link nur, wenn es eine URL gibt; rel="noopener" schützt die eigene Seite vor der fremden
-      job.url ? el('a', { href: job.url, target: '_blank', rel: 'noopener noreferrer' }, job.title) : job.title,
-      job.referenceNumber ? el('div', { className: 'muted small' }, `Ref. ${job.referenceNumber}`) : null),
+    el('td', {}, titleCell(job)),
     el('td', {}, job.companyName),
     el('td', {}, job.location ?? '–'),
     el('td', {}, job.channel ?? '–'),
@@ -100,6 +98,22 @@ function renderJobs({ items, page, totalItems, totalPages }) {
   pageInfo.textContent = `Seite ${page + 1} von ${totalPages}`;
   prevButton.disabled = page === 0;
   nextButton.disabled = page + 1 >= totalPages;
+}
+
+/**
+ * Titel mit Link zur Anzeige. Ohne gespeicherte URL (z. B. Stepstone, Indeed) gibt es
+ * zusätzlich einen Such-Link. rel="noopener" schützt die eigene Seite vor der fremden.
+ */
+function titleCell(job) {
+  const link = jobLink(job);
+  const linkProps = { href: link.href, target: '_blank', rel: 'noopener noreferrer' };
+  return [
+    link.isSearch ? job.title : el('a', linkProps, job.title),
+    link.isSearch
+      ? el('div', { className: 'small' }, el('a', { ...linkProps, title: 'Websuche nach Titel, Firma und Kanal' }, 'Anzeige suchen ↗'))
+      : null,
+    job.referenceNumber ? el('div', { className: 'muted small' }, `Ref. ${job.referenceNumber}`) : null,
+  ];
 }
 
 /** Legt eine Bewerbung mit Status "geplant" an. Der Button ist währenddessen gesperrt (kein Doppelklick). */

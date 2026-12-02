@@ -22,7 +22,7 @@ Per Doppelklick auf `index.html` (`file://`) funktioniert es nicht: Browser lade
 
 | Bereich | Was |
 |---|---|
-| **Stellen** | Suche nach Begriff und Ort, Filter Kanal und Kategorie (Dropdowns aus `/channels`, `/role-categories`), „nur noch nicht beworben“, Seiten blättern, Link zur Stellenanzeige, Anzahl Bewerbungen je Stelle |
+| **Stellen** | Suche nach Begriff und Ort, Filter Kanal und Kategorie (Dropdowns aus `/channels`, `/role-categories`), „nur noch nicht beworben“, Seiten blättern, Link zur Stellenanzeige (ohne gespeicherte URL: „Anzeige suchen“ als Websuche nach Titel, Firma und Kanal), Anzahl Bewerbungen je Stelle |
 | | Button „Bewerbung anlegen“ → Bewerbung mit Status `planned` (Button während der Anfrage gesperrt, kein Doppelklick) |
 | **Bewerbungen** | Liste mit Statusfilter, Status direkt in der Zeile ändern, Bearbeiten-Dialog (Status, Daten, Notizen), Löschen mit Rückfrage |
 | **Zustände** | Ladeanzeige mit Spinner, Fehlerbox mit „Erneut versuchen“, Leerzustand („Keine Stellen gefunden“), Rückmeldung unten rechts |
@@ -43,9 +43,10 @@ frontend-vanilla/
 │   ├── api.js          fetch-Wrapper, ApiError, alle Endpunkte (ohne DOM, testbar)
 │   ├── validation.js   Regeln für Bewerbungen (ohne DOM, testbar)
 │   ├── labels.js       Anzeige-Texte (Status auf Deutsch, Datum TT.MM.JJJJ)
+│   ├── links.js        Link zur Anzeige oder Websuche als Ersatz (ohne DOM, testbar)
 │   ├── dom.js          el()-Helfer, Lade-/Fehler-/Leerzustand, Toast
 │   └── config.js       API-Adresse, Seitengröße
-└── tests/              Tests für api.js, validation.js und labels.js mit node --test
+└── tests/              Tests für api.js, validation.js, labels.js und links.js mit node --test
 ```
 
 ## Designentscheidungen
@@ -64,4 +65,4 @@ cd frontend-vanilla
 node --test tests/
 ```
 
-17 Tests, ohne Zusatzpakete (eingebauter Test-Runner von Node). `package.json` enthält keine Abhängigkeiten; sie sorgt nur dafür, dass Node die Dateien als ES-Module lädt. `fetch` wird in den Tests durch eine Fälschung ersetzt.
+20 Tests, ohne Zusatzpakete (eingebauter Test-Runner von Node). `package.json` enthält keine Abhängigkeiten; sie sorgt nur dafür, dass Node die Dateien als ES-Module lädt. `fetch` wird in den Tests durch eine Fälschung ersetzt.

@@ -114,7 +114,7 @@ Einstellungen in `application.properties`: `webhook.forward.url` (Standard `http
 Bestehende Datenbank um die Tabelle erweitern (im Repo-Wurzelordner, Daten bleiben erhalten):
 
 ```powershell
-Get-Content db\migrations\001_webhook_event.sql -Raw | docker compose exec -T db psql -U <user> -d <datenbank>
+cmd /c "docker compose exec -T db psql -U <user> -d <datenbank> < db\migrations\001_webhook_event.sql"
 ```
 
 ## CORS
