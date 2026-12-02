@@ -39,6 +39,7 @@
 | [`reporting/`](reporting/README.md) | Python-Skript, das einen Wochenreport als Markdown erzeugt |
 | [`api/`](api/README.md) | REST-API (Java 21, Spring Boot) für Firmen, Bewerbungen, Stellensuche und Webhook-Empfang |
 | [`frontend-vanilla/`](frontend-vanilla/README.md) | Browser-Oberfläche ohne Framework (HTML, CSS, JavaScript) für die API |
+| [`frontend-vue/`](frontend-vue/README.md) | Dieselbe Oberfläche mit Vue 3, Vue Router und Pinia, inklusive Vergleich der beiden Ansätze |
 | [`mock-service/`](mock-service/README.md) | Absichtlich unzuverlässiger Dienst, an den die API Webhooks weiterleitet (Docker) |
 
 ## Datenmodell
