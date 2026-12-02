@@ -37,7 +37,8 @@
 | [`db/`](db/) | Schema (`schema.sql`), Testdaten (`test_data.sql`) und Auswertungsabfragen (`queries.sql`) |
 | [`job_search/`](job_search/README.md) | Python-Tool, das Stellen aus der Jobsuche-API der Arbeitsagentur in die Datenbank lädt |
 | [`reporting/`](reporting/README.md) | Python-Skript, das einen Wochenreport als Markdown erzeugt |
-| [`api/`](api/README.md) | REST-API (Java 21, Spring Boot) für Firmen, Bewerbungen und Stellensuche |
+| [`api/`](api/README.md) | REST-API (Java 21, Spring Boot) für Firmen, Bewerbungen, Stellensuche und Webhook-Empfang |
+| [`mock-service/`](mock-service/README.md) | Absichtlich unzuverlässiger Dienst, an den die API Webhooks weiterleitet (Docker) |
 
 ## Datenmodell
 
@@ -49,6 +50,7 @@ erDiagram
     role_category |o--o{ job : "kategorisiert"
     job ||--o{ application : "erhält"
     contact |o--o{ application : "betreut"
+    application |o--o{ webhook_event : "entstand aus"
 
     company {
         bigint id PK
@@ -102,5 +104,16 @@ erDiagram
         text notes
         timestamptz created_at
         timestamptz updated_at
+    }
+    webhook_event {
+        bigint id PK
+        uuid event_id UK
+        jsonb payload
+        bigint application_id FK "optional"
+        forward_status forward_status "pending, forwarded, failed"
+        integer forward_attempts
+        text last_error
+        timestamptz received_at
+        timestamptz forwarded_at
     }
 ```

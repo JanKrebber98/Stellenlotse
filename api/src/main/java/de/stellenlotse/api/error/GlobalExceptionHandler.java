@@ -3,6 +3,8 @@ package de.stellenlotse.api.error;
 import de.stellenlotse.api.common.ConflictException;
 import de.stellenlotse.api.common.InvalidReferenceException;
 import de.stellenlotse.api.common.NotFoundException;
+import de.stellenlotse.api.common.RequestValidationException;
+import de.stellenlotse.api.common.UnauthorizedException;
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.OffsetDateTime;
 import java.util.Comparator;
@@ -42,6 +44,11 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.NOT_FOUND, "Unbekannter Pfad.", request, List.of());
     }
 
+    @ExceptionHandler(UnauthorizedException.class)
+    ResponseEntity<ApiError> handleUnauthorized(UnauthorizedException ex, HttpServletRequest request) {
+        return build(HttpStatus.UNAUTHORIZED, ex.getMessage(), request, List.of());
+    }
+
     @ExceptionHandler(ConflictException.class)
     ResponseEntity<ApiError> handleConflict(ConflictException ex, HttpServletRequest request) {
         return build(HttpStatus.CONFLICT, ex.getMessage(), request, List.of());
@@ -52,6 +59,11 @@ public class GlobalExceptionHandler {
     ResponseEntity<ApiError> handleDataIntegrity(DataIntegrityViolationException ex, HttpServletRequest request) {
         log.warn("Datenbank hat Änderung abgelehnt: {}", ex.getMostSpecificCause().getMessage());
         return build(HttpStatus.CONFLICT, "Die Änderung widerspricht den vorhandenen Daten.", request, List.of());
+    }
+
+    @ExceptionHandler(RequestValidationException.class)
+    ResponseEntity<ApiError> handleRequestValidation(RequestValidationException ex, HttpServletRequest request) {
+        return build(HttpStatus.BAD_REQUEST, ex.getMessage(), request, ex.getFieldErrors());
     }
 
     @ExceptionHandler(InvalidReferenceException.class)

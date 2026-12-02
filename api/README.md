@@ -45,6 +45,9 @@ Die Zugangsdaten liest die Anwendung aus der `.env` im Repo-Wurzelordner (`POSTG
 | GET | `/channels` | Kanäle für Dropdowns | 200 |
 | GET | `/role-categories` | Rollenkategorien für Dropdowns | 200 |
 | GET | `/application-statuses` | Status-Werte in Prozess-Reihenfolge | 200 |
+| POST | `/webhooks/applications` | Bewerbung per Webhook melden (siehe unten) | 202 + `Location`, 200 bei Wiederholung |
+| GET | `/webhooks/events` | empfangene Webhooks mit Stand der Weiterleitung | 200 |
+| GET | `/webhooks/events/{id}` | ein empfangener Webhook | 200 |
 
 ### Stellensuche
 
@@ -77,6 +80,43 @@ Content-Type: application/json
 
 Regeln (wie die CHECK-Constraints in `db/schema.sql`): `appliedAt` ist Pflicht außer bei Status `planned`, `responseAt` nur zusammen mit `appliedAt` und nicht davor. Ein Kontakt muss zur Firma der Stelle gehören.
 
+## Webhooks
+
+Ein externer Absender (z. B. ein Formular) meldet eine abgeschickte Bewerbung:
+
+```http
+POST /webhooks/applications
+Content-Type: application/json
+X-Webhook-Token: <WEBHOOK_TOKEN aus der .env>
+
+{
+  "eventId": "2b6f0c1e-7a1d-4c8e-9a51-0d6f3f1b2c3d",
+  "companyName": "Neue Firma GmbH",
+  "jobTitle": "Java Developer",
+  "location": "Köln",
+  "channel": "LinkedIn",
+  "appliedAt": "2026-12-01",
+  "notes": "über das Kontaktformular"
+}
+```
+
+Ablauf:
+
+1. **Token prüfen** (`X-Webhook-Token`, Vergleich in konstanter Zeit). Fehlt er oder ist er falsch: `401`, es wird nichts gespeichert. Ist in der `.env` kein `WEBHOOK_TOKEN` gesetzt, wird jeder Webhook abgelehnt.
+2. **Prüfen:** Pflichtfelder, Längen, `appliedAt` nicht in der Zukunft, Kanal muss existieren. Fehler: `400` mit `fieldErrors`.
+3. **Speichern** in einer Transaktion: Webhook in `webhook_event`, Firma und Stelle finden oder anlegen, Bewerbung mit Status `applied` anlegen. Antwort `202 Accepted`, `Location` zeigt auf `/webhooks/events/{id}`.
+4. **Weiterleiten** an den [Mock-Service](../mock-service/README.md), nach dem Commit und im Hintergrund. Bei `5xx`, `429`, Timeout oder fehlender Verbindung bis zu 3 Wiederholungen nach 1 s, 2 s und 4 s. Danach `forward_status = failed`. Andere `4xx` werden nicht wiederholt, weil dieselbe Anfrage wieder scheitern würde.
+
+**Idempotenz:** `event_id` ist `UNIQUE`. Kommt derselbe Webhook noch einmal (Absender hat z. B. keine Antwort bekommen und wiederholt), gibt es `200` mit dem vorhandenen Event; es wird nichts doppelt angelegt oder weitergeleitet.
+
+Einstellungen in `application.properties`: `webhook.forward.url` (Standard `http://localhost:8081/applications`, per `MOCK_SERVICE_URL` änderbar), `webhook.forward.backoff=1s,2s,4s`, Timeouts.
+
+Bestehende Datenbank um die Tabelle erweitern (im Repo-Wurzelordner, Daten bleiben erhalten):
+
+```powershell
+Get-Content db\migrations\001_webhook_event.sql -Raw | docker compose exec -T db psql -U <user> -d <datenbank>
+```
+
 ## Fehlerformat
 
 Alle Fehler haben dasselbe Format:
@@ -95,6 +135,7 @@ Alle Fehler haben dasselbe Format:
 | Status | Wann |
 |---|---|
 | 400 | Validierung fehlgeschlagen, ungültiges JSON, falscher Typ (`/companies/abc`), Verweis auf nicht vorhandene Stelle oder Kontakt, ungültiges Paging |
+| 401 | Webhook ohne oder mit falschem Token |
 | 404 | Ressource oder Pfad gibt es nicht |
 | 405 | HTTP-Methode an diesem Pfad nicht erlaubt |
 | 409 | Konflikt mit vorhandenen Daten: Firmenname doppelt, Firma mit Stellen oder Kontakten löschen |
@@ -109,6 +150,7 @@ src/main/java/de/stellenlotse/api/
 ├── application/   Application, ApplicationRequest, ApplicationStatus, Datums-Validator, Repository, Service, Controller
 ├── job/           Job, JobSearchCriteria, JobRepository (dynamische Suche), JobController
 ├── lookup/        LookupController für Dropdown-Werte
+├── webhook/       Empfang (Controller, Service), Weiterleitung mit Retry (WebhookForwarder, MockServiceClient)
 ├── common/        PageResponse und eigene Exceptions (404, 409, 400)
 └── error/         ApiError und GlobalExceptionHandler (Fehlerformat an einer Stelle)
 ```
@@ -123,6 +165,10 @@ Schichten: **Controller** (HTTP, Validierung per `@Valid`) → **Service** (Gesc
 - **409 statt Datenbankfehler beim Löschen:** Der Service zählt vorher Stellen und Kontakte und sagt, warum das Löschen nicht geht.
 - **400 bei unbekannter `jobId` im Body:** Die angefragte URL existiert, nur der Inhalt ist falsch. 404 bleibt für „diese URL gibt es nicht“ reserviert.
 - **Status klein im JSON** (`"applied"`), wie im ENUM der Datenbank. In Java folgt das Enum der Konvention (`APPLIED`).
+- **Webhook zuerst speichern, dann weiterleiten:** Die Weiterleitung startet erst nach dem Commit (`@TransactionalEventListener(AFTER_COMMIT)`) und läuft asynchron (`@Async`). Der Absender bekommt sofort `202`, und es geht nie etwas nach außen, das in der Datenbank zurückgerollt wurde.
+- **Idempotenz über die Datenbank:** `INSERT ... ON CONFLICT (event_id) DO NOTHING RETURNING id` erkennt Dubletten auch dann, wenn derselbe Webhook zweimal gleichzeitig ankommt.
+- **Retry nur, wo er Sinn ergibt:** 5xx, 429 und Netzwerkfehler ja, andere 4xx nein. Exponentieller Backoff gibt einem überlasteten Dienst Zeit. Jeder Versuch wird mit Fehlertext gespeichert.
+- **Token vor Body prüfen:** Ohne gültigen Token gibt es immer `401`, auch bei kaputtem JSON. Fremde erfahren nichts über das erwartete Format.
 - **Tests mit denselben SQL-Dateien wie die echte Datenbank:** Vor jedem Integrationstest laufen `db/schema.sql` und `db/test_data.sql`. Ändert sich das Schema, merken es die Tests sofort.
 
 ## Tests
@@ -133,7 +179,7 @@ Schichten: **Controller** (HTTP, Validierung per `@Valid`) → **Service** (Gesc
 
 | Art | Klassen | Braucht |
 |---|---|---|
-| Unit | `ApplicationDatesValidatorTest`, `ApplicationServiceTest`, `CompanyServiceTest`, `JobRepositoryTest` | – |
-| Integration | `CompanyApiIntegrationTest`, `ApplicationApiIntegrationTest`, `JobApiIntegrationTest`, `LookupApiIntegrationTest` | Docker |
+| Unit | `ApplicationDatesValidatorTest`, `ApplicationServiceTest`, `CompanyServiceTest`, `JobRepositoryTest`, `WebhookForwarderTest`, `WebhookTokenTest` | – |
+| Integration | `CompanyApiIntegrationTest`, `ApplicationApiIntegrationTest`, `JobApiIntegrationTest`, `LookupApiIntegrationTest`, `WebhookApiIntegrationTest` | Docker |
 
-Die Integrationstests starten mit Testcontainers ein eigenes PostgreSQL 18 und schicken Requests per MockMvc an die Controller. Die echte Datenbank wird dabei nicht benutzt.
+Die Integrationstests starten mit Testcontainers ein eigenes PostgreSQL 18 und schicken Requests per MockMvc an die Controller. Die echte Datenbank wird dabei nicht benutzt. Für die Webhook-Tests läuft statt des Mock-Service ein kleiner HTTP-Server im Test (`StubMockService`), dem man Antworten vorgeben kann (z. B. „zweimal 503, dann 201“). 90 Tests insgesamt.
