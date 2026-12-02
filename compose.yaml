@@ -11,5 +11,19 @@ services:
       - pgdata:/var/lib/postgresql
     restart: unless-stopped
 
+  # Projekt 8: unzuverlässiger Dienst, an den die API Webhooks weiterleitet.
+  # Antwortet zufällig mit 503 (FAILURE_RATE), damit Retry und Backoff greifen.
+  mock-service:
+    image: python:3.14-slim
+    command: ["python", "-u", "/app/server.py"]
+    volumes:
+      - ./mock-service:/app:ro
+    environment:
+      PORT: "8080"
+      FAILURE_RATE: "${MOCK_FAILURE_RATE:-0.5}"
+    ports:
+      - "8081:8080"
+    restart: unless-stopped
+
 volumes:
   pgdata:

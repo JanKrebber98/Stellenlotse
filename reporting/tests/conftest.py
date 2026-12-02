@@ -14,7 +14,8 @@ TEST_DB_NAME = "stellenlotse_report_test"
 # Feste Testwoche: 2025-W10 = Montag 03.03.2025 bis Sonntag 09.03.2025.
 # Feste Daten statt current_date, damit die erwarteten Werte immer gleich sind.
 SEED_SQL = """
-TRUNCATE application RESTART IDENTITY;
+-- CASCADE: webhook_event (Projekt 8) verweist auf application
+TRUNCATE application RESTART IDENTITY CASCADE;
 
 INSERT INTO application (job_id, applied_at, status, response_at, notes)
 SELECT j.id, v.applied_at::date, v.status::application_status, v.response_at::date, 'Report-Test'

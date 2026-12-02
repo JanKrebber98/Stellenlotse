@@ -1,10 +1,13 @@
 package de.stellenlotse.api;
 
+import de.stellenlotse.api.webhook.StubMockService;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.context.jdbc.Sql;
 import org.springframework.test.context.jdbc.SqlConfig;
 import org.springframework.test.web.servlet.MockMvc;
@@ -19,10 +22,17 @@ import org.springframework.web.context.WebApplicationContext;
  * Es sind dieselben Dateien wie für die echte Datenbank: Ändert sich das Schema,
  * testen die Tests automatisch gegen das neue.
  */
-@SpringBootTest
+@SpringBootTest(properties = {
+        // Fester Token für die Tests und kurze Wartezeiten, damit Retry-Tests nicht 7 s dauern
+        "webhook.token=" + IntegrationTestBase.WEBHOOK_TOKEN,
+        "webhook.forward.backoff=10ms,10ms,10ms",
+        "webhook.forward.read-timeout=2s"
+})
 @Import(TestcontainersConfiguration.class)
 @Sql(scripts = {"file:../db/schema.sql", "file:../db/test_data.sql"}, config = @SqlConfig(encoding = "UTF-8"))
 public abstract class IntegrationTestBase {
+
+    protected static final String WEBHOOK_TOKEN = "test-token";
 
     @Autowired
     private WebApplicationContext context;
@@ -32,10 +42,17 @@ public abstract class IntegrationTestBase {
 
     protected MockMvc mockMvc;
 
+    /** Weiterleitungen gehen in allen Integrationstests an den Stub statt an den echten Mock-Service. */
+    @DynamicPropertySource
+    static void webhookTarget(DynamicPropertyRegistry registry) {
+        registry.add("webhook.forward.url", () -> StubMockService.instance().url());
+    }
+
     @BeforeEach
     void setUpMockMvc() {
         // MockMvc schickt Requests direkt an die Controller, ohne echten Server und Port
         mockMvc = MockMvcBuilders.webAppContextSetup(context).build();
+        StubMockService.instance().reset();
     }
 
     // Die ids aus test_data.sql folgen nicht der Reihenfolge in der Datei (INSERT ... SELECT
