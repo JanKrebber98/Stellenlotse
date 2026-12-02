@@ -29,9 +29,11 @@ Datenbank starten und Schema laden (einmalig, im Repo-Wurzelordner):
 
 ```powershell
 docker compose up -d
-Get-Content db\schema.sql -Raw    | docker compose exec -T db psql -U <user> -d <datenbank>
-Get-Content db\test_data.sql -Raw | docker compose exec -T db psql -U <user> -d <datenbank>
+cmd /c "docker compose exec -T db psql -U <user> -d <datenbank> < db\schema.sql"
+cmd /c "docker compose exec -T db psql -U <user> -d <datenbank> < db\test_data.sql"
 ```
+
+**Wichtig:** Die SQL-Dateien mit `cmd /c "… < datei.sql"` laden, nicht mit `Get-Content … | docker …`. Windows PowerShell 5.1 gibt den Text sonst je nach `$OutputEncoding` als ASCII weiter, und aus `Köln` wird `K??ln`.
 
 Die Zugangsdaten liest das Tool aus der `.env` im Repo-Wurzelordner (`POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, optional `POSTGRES_HOST` und `POSTGRES_PORT`). Im Code stehen keine Passwörter.
 

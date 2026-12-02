@@ -37,6 +37,18 @@ describe('JobCard', () => {
     expect(wrapper.text()).toContain('Kategorie–') // fehlender Wert als Strich
   })
 
+  it('bietet ohne URL einen Such-Link statt eines Titel-Links', () => {
+    const wrapper = mount(JobCard, { props: { job: { ...job, url: null, channel: 'Stepstone' } } })
+
+    expect(wrapper.find('h3 a').exists()).toBe(false)
+    const search = wrapper.find('a.search-link')
+    expect(search.text()).toBe('Anzeige suchen ↗')
+    expect(search.attributes('href')).toBe(
+      'https://www.google.com/search?q=Java%20Developer%20Nordlicht%20Software%20GmbH%20Stepstone',
+    )
+    expect(search.attributes('rel')).toContain('noopener')
+  })
+
   it('meldet einen Klick als Event "apply" mit der Stelle', async () => {
     const wrapper = mount(JobCard, { props: { job } })
 
