@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stellenlotse</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- type="module": eigene Dateien per import/export, ohne Build-Tool. Läuft nur über http://, nicht per Doppelklick (file://). -->
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1>Stellenlotse</h1>
+    <nav class="tabs" role="tablist" aria-label="Bereiche">
+      <button type="button" role="tab" id="tab-jobs" aria-controls="panel-jobs" aria-selected="true">Stellen</button>
+      <button type="button" role="tab" id="tab-applications" aria-controls="panel-applications" aria-selected="false" tabindex="-1">Bewerbungen</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================== Stellen ===================== -->
+    <section id="panel-jobs" role="tabpanel" aria-labelledby="tab-jobs">
+      <form id="job-search" class="filters" novalidate>
+        <div class="field">
+          <label for="job-query">Suchbegriff</label>
+          <input id="job-query" name="query" type="search" placeholder="Titel oder Firma" maxlength="100">
+        </div>
+        <div class="field">
+          <label for="job-location">Ort</label>
+          <input id="job-location" name="location" type="search" placeholder="z. B. Köln" maxlength="100">
+        </div>
+        <div class="field">
+          <label for="job-channel">Kanal</label>
+          <select id="job-channel" name="channelId">
+            <option value="">Alle Kanäle</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="job-category">Kategorie</label>
+          <select id="job-category" name="roleCategoryId">
+            <option value="">Alle Kategorien</option>
+          </select>
+        </div>
+        <div class="field field-checkbox">
+          <input id="job-not-applied" name="notApplied" type="checkbox">
+          <label for="job-not-applied">Nur noch nicht beworben</label>
+        </div>
+        <div class="actions">
+          <button type="submit" class="primary">Suchen</button>
+          <button type="reset">Zurücksetzen</button>
+        </div>
+      </form>
+
+      <!-- Hier erscheinen Lade-, Fehler- und Leerzustand -->
+      <div id="jobs-state" class="state" role="status" aria-live="polite"></div>
+      <div id="jobs-result"></div>
+      <nav id="jobs-paging" class="paging" aria-label="Seiten" hidden>
+        <button type="button" id="jobs-prev">‹ Zurück</button>
+        <span id="jobs-page-info"></span>
+        <button type="button" id="jobs-next">Weiter ›</button>
+      </nav>
+    </section>
+
+    <!-- ===================== Bewerbungen ===================== -->
+    <section id="panel-applications" role="tabpanel" aria-labelledby="tab-applications" hidden>
+      <div class="filters">
+        <div class="field">
+          <label for="application-status-filter">Status</label>
+          <select id="application-status-filter">
+            <option value="">Alle Status</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="applications-state" class="state" role="status" aria-live="polite"></div>
+      <div id="applications-result"></div>
+    </section>
+  </main>
+
+  <!-- Formular zum Bearbeiten einer Bewerbung. <dialog> ist ein natives HTML-Element. -->
+  <dialog id="application-dialog" aria-labelledby="application-dialog-title">
+    <form id="application-form" method="dialog" novalidate>
+      <h2 id="application-dialog-title">Bewerbung bearbeiten</h2>
+      <p id="application-dialog-job" class="muted"></p>
+
+      <div class="field">
+        <label for="form-status">Status</label>
+        <select id="form-status" name="status" required></select>
+        <p class="field-error" id="error-status"></p>
+      </div>
+      <div class="field">
+        <label for="form-applied-at">Beworben am</label>
+        <input id="form-applied-at" name="appliedAt" type="date" aria-describedby="error-appliedAt">
+        <p class="field-error" id="error-appliedAt"></p>
+      </div>
+      <div class="field">
+        <label for="form-response-at">Antwort am</label>
+        <input id="form-response-at" name="responseAt" type="date" aria-describedby="error-responseAt">
+        <p class="field-error" id="error-responseAt"></p>
+      </div>
+      <div class="field">
+        <label for="form-notes">Notizen</label>
+        <textarea id="form-notes" name="notes" rows="4" maxlength="2000" aria-describedby="error-notes"></textarea>
+        <p class="field-error" id="error-notes"></p>
+      </div>
+
+      <p class="form-error" id="application-form-error" role="alert"></p>
+
+      <div class="actions">
+        <button type="submit" value="save" class="primary">Speichern</button>
+        <button type="button" id="application-form-cancel">Abbrechen</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Kurze Rückmeldungen ("Bewerbung angelegt"), werden von Screenreadern vorgelesen -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
