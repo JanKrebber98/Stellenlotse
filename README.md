@@ -38,6 +38,7 @@
 | [`job_search/`](job_search/README.md) | Python-Tool, das Stellen aus der Jobsuche-API der Arbeitsagentur in die Datenbank lädt |
 | [`reporting/`](reporting/README.md) | Python-Skript, das einen Wochenreport als Markdown erzeugt |
 | [`api/`](api/README.md) | REST-API (Java 21, Spring Boot) für Firmen, Bewerbungen, Stellensuche und Webhook-Empfang |
+| [`frontend-vanilla/`](frontend-vanilla/README.md) | Browser-Oberfläche ohne Framework (HTML, CSS, JavaScript) für die API |
 | [`mock-service/`](mock-service/README.md) | Absichtlich unzuverlässiger Dienst, an den die API Webhooks weiterleitet (Docker) |
 
 ## Datenmodell

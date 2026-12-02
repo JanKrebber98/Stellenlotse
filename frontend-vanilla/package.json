@@ -1,0 +1,9 @@
+{
+  "name": "stellenlotse-frontend-vanilla",
+  "private": true,
+  "description": "Frontend ohne Framework. Keine Abhängigkeiten; package.json nur, damit Node die js/-Dateien als ES-Module lädt (für die Tests).",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/"
+  }
+}

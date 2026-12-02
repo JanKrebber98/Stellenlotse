@@ -117,6 +117,10 @@ Bestehende Datenbank um die Tabelle erweitern (im Repo-Wurzelordner, Daten bleib
 Get-Content db\migrations\001_webhook_event.sql -Raw | docker compose exec -T db psql -U <user> -d <datenbank>
 ```
 
+## CORS
+
+Ein Frontend im Browser (z. B. [frontend-vanilla](../frontend-vanilla/README.md) auf Port 5500) darf nur zugreifen, wenn sein Origin freigegeben ist: `cors.allowed-origins` in `application.properties` (Standard `http://localhost:5500,http://127.0.0.1:5500`, per `CORS_ALLOWED_ORIGINS` änderbar). Erlaubt sind `GET`, `POST`, `PUT`, `DELETE`; der `Location`-Header ist für JavaScript lesbar.
+
 ## Fehlerformat
 
 Alle Fehler haben dasselbe Format:
@@ -180,6 +184,6 @@ Schichten: **Controller** (HTTP, Validierung per `@Valid`) → **Service** (Gesc
 | Art | Klassen | Braucht |
 |---|---|---|
 | Unit | `ApplicationDatesValidatorTest`, `ApplicationServiceTest`, `CompanyServiceTest`, `JobRepositoryTest`, `WebhookForwarderTest`, `WebhookTokenTest` | – |
-| Integration | `CompanyApiIntegrationTest`, `ApplicationApiIntegrationTest`, `JobApiIntegrationTest`, `LookupApiIntegrationTest`, `WebhookApiIntegrationTest` | Docker |
+| Integration | `CompanyApiIntegrationTest`, `ApplicationApiIntegrationTest`, `JobApiIntegrationTest`, `LookupApiIntegrationTest`, `WebhookApiIntegrationTest`, `CorsIntegrationTest` | Docker |
 
-Die Integrationstests starten mit Testcontainers ein eigenes PostgreSQL 18 und schicken Requests per MockMvc an die Controller. Die echte Datenbank wird dabei nicht benutzt. Für die Webhook-Tests läuft statt des Mock-Service ein kleiner HTTP-Server im Test (`StubMockService`), dem man Antworten vorgeben kann (z. B. „zweimal 503, dann 201“). 90 Tests insgesamt.
+Die Integrationstests starten mit Testcontainers ein eigenes PostgreSQL 18 und schicken Requests per MockMvc an die Controller. Die echte Datenbank wird dabei nicht benutzt. Für die Webhook-Tests läuft statt des Mock-Service ein kleiner HTTP-Server im Test (`StubMockService`), dem man Antworten vorgeben kann (z. B. „zweimal 503, dann 201“). 94 Tests insgesamt.
