@@ -1,11 +1,17 @@
 <script setup>
+import { computed } from 'vue'
+import { jobLink } from '@/lib/links.js'
+
 // Eine Stelle. Die Karte legt selbst nichts an: Sie meldet nur "apply" nach oben.
 // So bleibt sie einfach und lässt sich ohne API testen.
-defineProps({
+const props = defineProps({
   job: { type: Object, required: true },
   busy: { type: Boolean, default: false },
 })
 defineEmits(['apply'])
+
+// Gespeicherte URL (Arbeitsagentur) oder Websuche als Ersatz (Stepstone, Indeed …)
+const link = computed(() => jobLink(props.job))
 </script>
 
 <template>
@@ -13,10 +19,18 @@ defineEmits(['apply'])
     <header>
       <h3>
         <!-- {{ }} gibt Text aus, nie HTML: Vue schützt automatisch vor XSS -->
-        <a v-if="job.url" :href="job.url" target="_blank" rel="noopener noreferrer">{{ job.title }}</a>
-        <template v-else>{{ job.title }}</template>
+        <template v-if="link.isSearch">{{ job.title }}</template>
+        <a v-else :href="link.href" target="_blank" rel="noopener noreferrer">{{ job.title }}</a>
       </h3>
       <p class="muted">{{ job.companyName }}</p>
+      <a
+        v-if="link.isSearch"
+        class="small search-link"
+        :href="link.href"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Websuche nach Titel, Firma und Kanal"
+      >Anzeige suchen ↗</a>
     </header>
     <dl class="facts">
       <div><dt>Ort</dt><dd>{{ job.location ?? '–' }}</dd></div>
