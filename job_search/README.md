@@ -54,7 +54,7 @@ python -m job_search "Java Entwickler" --location Köln --csv stellen.csv
 |---|---|
 | `query` | Suchbegriff, mit Leerzeichen in Anführungszeichen |
 | `--location` | Ort, um den herum gesucht wird (Pflicht) |
-| `--radius` | Umkreis in Kilometern (Standard: 25) |
+| `--radius` | Umkreis in Kilometern (Standard: 100) |
 | `--dry-run` | Stellen nur abrufen und anzeigen, nichts in der Datenbank speichern |
 | `--csv DATEI` | Stellen zusätzlich als CSV speichern (Trenner `;`, UTF-8 mit BOM für Excel) |
 
@@ -111,7 +111,7 @@ Ablauf: `cli.py` → `fetch_all_jobs` holt Seite für Seite → `jobs_from_respo
 python -m pytest -v
 ```
 
-49 Tests, davon laufen die meisten ohne Internet und ohne Datenbank:
+50 Tests, davon laufen die meisten ohne Internet und ohne Datenbank:
 
 | Datei | Prüft | Braucht |
 |---|---|---|
