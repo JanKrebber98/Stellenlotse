@@ -11,10 +11,10 @@ import jakarta.validation.ConstraintValidatorContext;
  * </ul>
  * Der Fehler wird dem jeweiligen Feld zugeordnet, nicht dem ganzen Objekt.
  */
-public class ApplicationDatesValidator implements ConstraintValidator<ValidApplicationDates, ApplicationRequest> {
+public class ApplicationDatesValidator implements ConstraintValidator<ValidApplicationDates, ApplicationDates> {
 
     @Override
-    public boolean isValid(ApplicationRequest request, ConstraintValidatorContext context) {
+    public boolean isValid(ApplicationDates request, ConstraintValidatorContext context) {
         if (request == null) {
             return true;
         }

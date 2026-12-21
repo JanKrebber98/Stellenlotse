@@ -15,6 +15,12 @@ const router = createRouter({
       meta: { title: 'Bewerbungen' },
     },
     {
+      path: '/applications/new',
+      name: 'application-create',
+      component: () => import('@/views/ApplicationCreateView.vue'),
+      meta: { title: 'Bewerbung anlegen' },
+    },
+    {
       // :id(\\d+) = nur Zahlen; /applications/abc landet bei "nicht gefunden"
       path: '/applications/:id(\\d+)',
       name: 'application-detail',

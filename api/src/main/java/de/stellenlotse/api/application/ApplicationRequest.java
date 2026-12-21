@@ -23,4 +23,4 @@ public record ApplicationRequest(
         LocalDate responseAt,
 
         @Size(max = 2000, message = "darf höchstens 2000 Zeichen lang sein")
-        String notes) {}
+        String notes) implements ApplicationDates {}
