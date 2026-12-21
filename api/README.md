@@ -38,6 +38,7 @@ Die Zugangsdaten liest die Anwendung aus der `.env` im Repo-Wurzelordner (`POSTG
 | GET | `/applications?status=applied` | alle Bewerbungen, optional nach Status | 200 |
 | GET | `/applications/{id}` | eine Bewerbung mit Stelle, Firma und Kontakt | 200 |
 | POST | `/applications` | Bewerbung anlegen | 201 + `Location` |
+| POST | `/applications/manual` | Bewerbung samt Firma und Stelle anlegen (siehe unten) | 201 + `Location` |
 | PUT | `/applications/{id}` | Bewerbung ändern (z. B. Status) | 200 |
 | DELETE | `/applications/{id}` | Bewerbung löschen | 204 |
 | GET | `/jobs` | Stellen suchen, mit Filtern und Paging (siehe unten) | 200 |
@@ -79,6 +80,18 @@ Content-Type: application/json
 ```
 
 Regeln (wie die CHECK-Constraints in `db/schema.sql`): `appliedAt` ist Pflicht außer bei Status `planned`, `responseAt` nur zusammen mit `appliedAt` und nicht davor. Ein Kontakt muss zur Firma der Stelle gehören.
+
+### Beispiel: Bewerbung auf eine Stelle, die noch nicht in der Datenbank steht
+
+```http
+POST /applications/manual
+Content-Type: application/json
+
+{ "companyName": "Neue Firma GmbH", "jobTitle": "Junior Developer", "location": "Köln", "channelId": 4,
+  "url": "https://example.com/stelle", "appliedAt": "2026-12-01", "status": "applied", "notes": null }
+```
+
+Pflicht sind `companyName`, `jobTitle` und `status`; für die Daten gelten dieselben Regeln wie oben. Firma und Stelle werden gesucht und nur angelegt, wenn es sie noch nicht gibt. Bei einer vorhandenen Stelle werden nur leere Felder ergänzt. Gleicher Titel an einem anderen Ort gilt als neue Stelle. Alles läuft in einer Transaktion.
 
 ## Webhooks
 
@@ -184,6 +197,6 @@ Schichten: **Controller** (HTTP, Validierung per `@Valid`) → **Service** (Gesc
 | Art | Klassen | Braucht |
 |---|---|---|
 | Unit | `ApplicationDatesValidatorTest`, `ApplicationServiceTest`, `CompanyServiceTest`, `JobRepositoryTest`, `WebhookForwarderTest`, `WebhookTokenTest` | – |
-| Integration | `CompanyApiIntegrationTest`, `ApplicationApiIntegrationTest`, `JobApiIntegrationTest`, `LookupApiIntegrationTest`, `WebhookApiIntegrationTest`, `CorsIntegrationTest` | Docker |
+| Integration | `CompanyApiIntegrationTest`, `ApplicationApiIntegrationTest`, `ManualApplicationIntegrationTest`, `JobApiIntegrationTest`, `LookupApiIntegrationTest`, `WebhookApiIntegrationTest`, `CorsIntegrationTest` | Docker |
 
-Die Integrationstests starten mit Testcontainers ein eigenes PostgreSQL 18 und schicken Requests per MockMvc an die Controller. Die echte Datenbank wird dabei nicht benutzt. Für die Webhook-Tests läuft statt des Mock-Service ein kleiner HTTP-Server im Test (`StubMockService`), dem man Antworten vorgeben kann (z. B. „zweimal 503, dann 201“). 94 Tests insgesamt.
+Die Integrationstests starten mit Testcontainers ein eigenes PostgreSQL 18 und schicken Requests per MockMvc an die Controller. Die echte Datenbank wird dabei nicht benutzt. Für die Webhook-Tests läuft statt des Mock-Service ein kleiner HTTP-Server im Test (`StubMockService`), dem man Antworten vorgeben kann (z. B. „zweimal 503, dann 201“). 102 Tests insgesamt.

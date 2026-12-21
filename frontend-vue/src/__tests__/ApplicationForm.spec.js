@@ -82,3 +82,57 @@ describe('ApplicationForm', () => {
     wrapper.unmount()
   })
 })
+
+describe('ApplicationForm mit neuer Stelle (withJob)', () => {
+  function mountManualForm() {
+    return mountForm({
+      withJob: true,
+      application: { status: 'applied', appliedAt: '2026-12-01' },
+      channels: [{ id: 4, name: 'LinkedIn' }],
+      companyNames: ['Nordlicht Software GmbH'],
+    })
+  }
+
+  it('zeigt die Felder zur Stelle nur mit withJob', () => {
+    const edit = mountForm()
+    expect(edit.find('#form-company-name').exists()).toBe(false)
+    edit.unmount()
+
+    const manual = mountManualForm()
+    expect(manual.find('#company-names option').attributes('value')).toBe('Nordlicht Software GmbH')
+    manual.unmount()
+  })
+
+  it('verlangt Firma und Stelle und prüft den Link', async () => {
+    const wrapper = mountManualForm()
+    await wrapper.find('#form-url').setValue('javascript:alert(1)')
+    await wrapper.find('form').trigger('submit')
+
+    expect(wrapper.find('#error-companyName').text()).not.toBe('')
+    expect(wrapper.find('#error-jobTitle').text()).not.toBe('')
+    expect(wrapper.find('#error-url').text()).toContain('http')
+    expect(wrapper.emitted('submit')).toBeUndefined()
+    wrapper.unmount()
+  })
+
+  it('schickt Firma und Stelle statt einer jobId', async () => {
+    const wrapper = mountManualForm()
+    await wrapper.find('#form-company-name').setValue(' Neue Firma GmbH ')
+    await wrapper.find('#form-job-title').setValue('Junior Developer')
+    await wrapper.find('#form-channel').setValue(4)
+    await wrapper.find('form').trigger('submit')
+
+    expect(wrapper.emitted('submit')).toEqual([[{
+      companyName: 'Neue Firma GmbH',
+      jobTitle: 'Junior Developer',
+      location: null,
+      channelId: 4,
+      url: null,
+      status: 'applied',
+      appliedAt: '2026-12-01',
+      responseAt: null,
+      notes: null,
+    }]])
+    wrapper.unmount()
+  })
+})

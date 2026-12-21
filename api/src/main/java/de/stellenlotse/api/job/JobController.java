@@ -13,7 +13,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 /**
  * Durchsuchen der gefundenen Stellen (nur lesend). Neue Stellen kommen über
- * das Python-Tool job_search in die Datenbank.
+ * das Python-Tool job_search in die Datenbank oder zusammen mit einer Bewerbung
+ * (POST /applications/manual, Webhook).
  */
 @RestController
 @RequestMapping("/jobs")

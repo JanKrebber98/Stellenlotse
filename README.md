@@ -7,7 +7,7 @@ Jedes Teilprojekt baut auf dem vorherigen auf und ist über einen eigenen Pull R
 ## Funktionen
 
 - **Stellen finden:** Ein Kommandozeilen-Tool fragt die Jobsuche-API der Arbeitsagentur ab, blättert durch alle Ergebnisseiten und speichert die Stellen ohne Dubletten.
-- **Bewerbungen verwalten:** Eine REST-API und zwei Oberflächen zum Durchsuchen der Stellen, zum Anlegen von Bewerbungen per Klick und zum Ändern des Status (geplant → beworben → Gespräch → Absage/Angebot).
+- **Bewerbungen verwalten:** Eine REST-API und zwei Oberflächen zum Durchsuchen der Stellen, zum Anlegen von Bewerbungen per Klick (in der Vue-Oberfläche auch von Hand für Stellen aus anderen Quellen) und zum Ändern des Status (geplant → beworben → Gespräch → Absage/Angebot).
 - **Auswerten:** zehn SQL-Abfragen, etwa Rücklaufquote pro Kanal und Bewerbungen ohne Antwort seit mehr als 14 Tagen, dazu ein Wochenreport als Markdown-Datei.
 - **Integration:** Ein Webhook-Endpunkt nimmt Bewerbungen von außen an, prüft und speichert sie und leitet sie mit Retry und Backoff an einen absichtlich unzuverlässigen Dienst weiter.
 
@@ -124,11 +124,11 @@ docker compose up -d mock-service
 
 | Teilprojekt | Befehl | Tests | Braucht |
 |---|---|---|---|
-| `api` | `.\mvnw.cmd test` | 94 (Unit + Integration) | Docker (Testcontainers startet ein eigenes PostgreSQL) |
+| `api` | `.\mvnw.cmd test` | 102 (Unit + Integration) | Docker (Testcontainers startet ein eigenes PostgreSQL) |
 | `job_search` | `python -m pytest` | 50 | Docker für die DB-Tests, sonst werden sie übersprungen |
 | `reporting` | `python -m pytest` | 35 | Docker für die DB-Tests, sonst werden sie übersprungen |
 | `frontend-vanilla` | `node --test tests/` | 20 | – |
-| `frontend-vue` | `npm run test:unit -- --run` | 27 | – |
+| `frontend-vue` | `npm run test:unit -- --run` | 30 | – |
 
 Kein Test benutzt die echte Datenbank. Die Integrationstests legen eigene Wegwerf-Datenbanken an und laden dafür dieselben Dateien `schema.sql` und `test_data.sql` wie die echte Datenbank.
 

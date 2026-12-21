@@ -86,9 +86,9 @@ class WebhookApiIntegrationTest extends IntegrationTestBase {
 
         // Neue Firma und Stelle wurden angelegt, Kanal per Name gefunden (Groß/klein egal)
         mockMvc.perform(get("/applications").param("status", "applied"))
-                .andExpect(jsonPath("$[0].companyName").value("Neue Webhook GmbH"))
-                .andExpect(jsonPath("$[0].jobTitle").value("Java Developer"))
-                .andExpect(jsonPath("$[0].appliedAt").value("2026-11-30"));
+                // Nach Firma suchen statt nach Position: Die Daten in test_data.sql sind relativ zu heute
+                .andExpect(jsonPath("$[?(@.companyName == 'Neue Webhook GmbH')].jobTitle").value("Java Developer"))
+                .andExpect(jsonPath("$[?(@.companyName == 'Neue Webhook GmbH')].appliedAt").value("2026-11-30"));
 
         assertThat(stub.requests()).hasSize(1);
         assertThat(stub.requests().getFirst().idempotencyKey()).isEqualTo(eventId.toString());

@@ -104,6 +104,55 @@ public class JobRepository {
                 .single();
     }
 
+    /**
+     * Wie {@link #findOrCreate}, aber für von Hand eingegebene Stellen: mit Link und mit Vergleich des Orts.
+     * Gleicher Titel an einem anderen Ort ist eine eigene Stelle. Bei einer vorhandenen Stelle werden
+     * nur leere Felder ergänzt, gespeicherte Angaben bleiben.
+     */
+    public long findOrCreateManual(long companyId, String title, String location, Long channelId, String url) {
+        Map<String, Object> params = new HashMap<>();
+        params.put("companyId", companyId);
+        params.put("title", title.trim());
+        params.put("location", hasText(location) ? location.trim() : null);
+        params.put("channelId", channelId);
+        params.put("url", hasText(url) ? url.trim() : null);
+
+        // CAST, weil PostgreSQL bei "NULL IS NULL" den Typ des Parameters nicht erkennen kann
+        return jdbc.sql("""
+                        UPDATE job
+                        SET location = coalesce(location, CAST(:location AS text)),
+                            channel_id = coalesce(channel_id, CAST(:channelId AS bigint)),
+                            url = coalesce(url, CAST(:url AS text)),
+                            updated_at = now()
+                        WHERE id = (
+                            SELECT id FROM job
+                            WHERE company_id = :companyId AND lower(title) = lower(:title)
+                              AND (CAST(:location AS text) IS NULL OR location IS NULL
+                                   OR lower(location) = lower(CAST(:location AS text)))
+                            ORDER BY location IS NULL, id
+                            LIMIT 1)
+                        RETURNING id
+                        """)
+                .params(params)
+                .query(Long.class)
+                .optional()
+                .orElseGet(() -> jdbc.sql("""
+                                INSERT INTO job (company_id, channel_id, title, location, url)
+                                VALUES (:companyId, :channelId, :title, :location, :url)
+                                RETURNING id
+                                """)
+                        .params(params)
+                        .query(Long.class)
+                        .single());
+    }
+
+    public boolean channelExists(long channelId) {
+        return jdbc.sql("SELECT EXISTS (SELECT 1 FROM channel WHERE id = :id)")
+                .param("id", channelId)
+                .query(Boolean.class)
+                .single();
+    }
+
     /** WHERE-Teil und die zugehörigen Parameter. */
     record Where(String sql, Map<String, Object> params) {}
 

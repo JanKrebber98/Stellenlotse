@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 import ApplicationList from '@/components/ApplicationList.vue'
 import AsyncState from '@/components/AsyncState.vue'
 import { useToast } from '@/composables/useToast.js'
@@ -26,7 +26,7 @@ const statusFilter = computed({
 
 const emptyText = computed(() => (statusFilter.value
   ? `Keine Bewerbungen mit Status „${statusLabel(statusFilter.value)}“.`
-  : 'Noch keine Bewerbungen. Unter „Stellen“ per Klick eine anlegen.'))
+  : 'Noch keine Bewerbungen. Unter „Stellen“ per Klick oder hier manuell eine anlegen.'))
 
 async function load() {
   loading.value = true
@@ -98,6 +98,7 @@ async function remove(application) {
         </option>
       </select>
     </div>
+    <RouterLink class="button primary" :to="{ name: 'application-create' }">Bewerbung manuell anlegen</RouterLink>
   </div>
 
   <AsyncState
