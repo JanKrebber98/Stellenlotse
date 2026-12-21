@@ -59,7 +59,7 @@ def test_parser_uses_default_radius() -> None:
 
     assert args.query == "Java"
     assert args.location == "Köln"
-    assert args.radius == 25
+    assert args.radius == 100
     assert args.dry_run is False
 
 
