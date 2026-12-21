@@ -115,7 +115,7 @@ docker compose up -d mock-service
 | Teilprojekt | Befehl | Tests | Braucht |
 |---|---|---|---|
 | `api` | `.\mvnw.cmd test` | 94 (Unit + Integration) | Docker (Testcontainers startet ein eigenes PostgreSQL) |
-| `job_search` | `python -m pytest` | 49 | Docker für die DB-Tests, sonst werden sie übersprungen |
+| `job_search` | `python -m pytest` | 50 | Docker für die DB-Tests, sonst werden sie übersprungen |
 | `reporting` | `python -m pytest` | 35 | Docker für die DB-Tests, sonst werden sie übersprungen |
 | `frontend-vanilla` | `node --test tests/` | 20 | – |
 | `frontend-vue` | `npm run test:unit -- --run` | 25 | – |

@@ -111,7 +111,7 @@ Ablauf: `cli.py` → `fetch_all_jobs` holt Seite für Seite → `jobs_from_respo
 python -m pytest -v
 ```
 
-49 Tests, davon laufen die meisten ohne Internet und ohne Datenbank:
+50 Tests, davon laufen die meisten ohne Internet und ohne Datenbank:
 
 | Datei | Prüft | Braucht |
 |---|---|---|
