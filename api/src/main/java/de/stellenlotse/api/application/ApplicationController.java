@@ -21,9 +21,11 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 public class ApplicationController {
 
     private final ApplicationService service;
+    private final ManualApplicationService manualService;
 
-    public ApplicationController(ApplicationService service) {
+    public ApplicationController(ApplicationService service, ManualApplicationService manualService) {
         this.service = service;
+        this.manualService = manualService;
     }
 
     /** Alle Bewerbungen, optional gefiltert: GET /applications?status=applied */
@@ -42,6 +44,15 @@ public class ApplicationController {
         Application created = service.create(request);
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}").buildAndExpand(created.id()).toUri();
+        return ResponseEntity.created(location).body(created);
+    }
+
+    /** Bewerbung auf eine Stelle, die noch nicht in der Datenbank steht. Location zeigt auf /applications/{id}. */
+    @PostMapping("/manual")
+    public ResponseEntity<Application> createManual(@Valid @RequestBody ManualApplicationRequest request) {
+        Application created = manualService.create(request);
+        URI location = ServletUriComponentsBuilder.fromCurrentContextPath()
+                .path("/applications/{id}").buildAndExpand(created.id()).toUri();
         return ResponseEntity.created(location).body(created);
     }
 

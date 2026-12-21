@@ -32,6 +32,24 @@ export function validateApplication({ status, appliedAt, responseAt, notes }) {
   return errors;
 }
 
+/**
+ * Angaben zu Firma und Stelle, wenn man eine Bewerbung ohne gefundene Stelle anlegt.
+ * @param {{companyName: string, jobTitle: string, url: string}} values
+ */
+export function validateJob({ companyName, jobTitle, url }) {
+  const errors = {};
+  if (!companyName.trim()) {
+    errors.companyName = 'Bitte die Firma eintragen.';
+  }
+  if (!jobTitle.trim()) {
+    errors.jobTitle = 'Bitte die Stelle eintragen.';
+  }
+  if (url.trim() && !/^https?:\/\/\S+$/.test(url.trim())) {
+    errors.url = 'Muss mit http:// oder https:// beginnen und darf keine Leerzeichen enthalten.';
+  }
+  return errors;
+}
+
 /** Heutiges Datum als 'JJJJ-MM-TT' in lokaler Zeit (toISOString wäre UTC und nachts falsch). */
 export function today(now = new Date()) {
   const month = String(now.getMonth() + 1).padStart(2, '0');

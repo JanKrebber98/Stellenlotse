@@ -1,6 +1,6 @@
 # frontend-vue – dieselbe Oberfläche mit Vue.js
 
-Nachbau von [frontend-vanilla](../frontend-vanilla/README.md) mit **Vue 3** (Composition API, `<script setup>`), **Vue Router**, **Pinia** und **Vite**. Gleiche Funktionen, gleiche [REST-API](../api/README.md), aber mit Komponenten, Props/Events, reaktivem State und echten URLs.
+Nachbau von [frontend-vanilla](../frontend-vanilla/README.md) mit **Vue 3** (Composition API, `<script setup>`), **Vue Router**, **Pinia** und **Vite**. Gleiche Funktionen (zusätzlich: Bewerbungen von Hand anlegen), gleiche [REST-API](../api/README.md), aber mit Komponenten, Props/Events, reaktivem State und echten URLs.
 
 ## Starten
 
@@ -22,7 +22,7 @@ Das Frontend ruft die API über `/api/...` auf. Der **Vite-Proxy** (`vite.config
 | Befehl | Was |
 |---|---|
 | `npm run dev` | Entwicklungsserver mit Hot Reload (Änderungen sofort im Browser) |
-| `npm run test:unit -- --run` | 27 Tests mit Vitest einmal ausführen (ohne `--run`: Beobachtungsmodus) |
+| `npm run test:unit -- --run` | 30 Tests mit Vitest einmal ausführen (ohne `--run`: Beobachtungsmodus) |
 | `npm run build` | optimierter Build nach `dist/` |
 | `npm run preview` | den Build lokal ansehen (Port 4173, ebenfalls mit Proxy) |
 
@@ -32,6 +32,7 @@ Das Frontend ruft die API über `/api/...` auf. Der **Vite-Proxy** (`vite.config
 |---|---|
 | `/jobs?query=java&location=köln&page=1` | Stellen; **Filter und Seite stehen in der URL** (Zurück-Taste, Lesezeichen, Link teilen) |
 | `/applications?status=applied` | Bewerbungen, Statusfilter in der URL |
+| `/applications/new` | Bewerbung von Hand anlegen, mit Firma und Stelle |
 | `/applications/:id` | Bewerbung bearbeiten (Formular auf eigener Seite statt Dialog) |
 | alles andere | „Seite nicht gefunden“ |
 
@@ -45,7 +46,7 @@ src/
 ├── stores/lookups.js       Pinia-Store: Kanäle, Kategorien, Status (einmal geladen, überall genutzt)
 ├── composables/useToast.js geteilter State für Rückmeldungen
 ├── lib/                    api.js, validation.js, labels.js, links.js – übernommen aus frontend-vanilla
-├── views/                  JobsView, ApplicationsView, ApplicationDetailView, NotFoundView
+├── views/                  JobsView, ApplicationsView, ApplicationCreateView, ApplicationDetailView, NotFoundView
 └── components/
     ├── JobFilters.vue      Suchformular (Props rein, Event "search" raus)
     ├── JobList.vue         Liste von JobCards
@@ -95,7 +96,7 @@ src/
 npm run test:unit -- --run
 ```
 
-27 Tests in `src/__tests__/`: Logik (Validierung, API-Fehler, Proxy-Pfad), Vite-Proxy (Origin-Header), `StatusBadge`, `JobCard` (Event, gesperrter Button, kein XSS, Such-Link ohne URL), `AsyncState`, `PaginationNav` und `ApplicationForm` (Fehler erst nach Speichern, live verschwinden, `null` statt leerer Felder, Vorbelegung, Serverfehler).
+30 Tests in `src/__tests__/`: Logik (Validierung, API-Fehler, Proxy-Pfad), Vite-Proxy (Origin-Header), `StatusBadge`, `JobCard` (Event, gesperrter Button, kein XSS, Such-Link ohne URL), `AsyncState`, `PaginationNav` und `ApplicationForm` (Fehler erst nach Speichern, live verschwinden, `null` statt leerer Felder, Vorbelegung, Serverfehler, Felder für eine neue Stelle).
 
 **Hinweis für Windows:** Vitest muss aus einem Pfad mit großem Laufwerksbuchstaben gestartet werden (`C:\…`, wie im normalen Terminal). Aus `c:\…` (klein) lädt Node Vitest doppelt, und jeder Test scheitert mit „Cannot read properties of undefined (reading 'config')“.
 

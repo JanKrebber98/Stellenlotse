@@ -67,6 +67,7 @@ export async function request(path, { method = 'GET', body } = {}) {
 // ---------- Endpunkte ----------
 
 export const getChannels = () => request('/channels');
+export const getCompanies = () => request('/companies');
 export const getRoleCategories = () => request('/role-categories');
 export const getApplicationStatuses = () => request('/application-statuses');
 
@@ -76,6 +77,8 @@ export function searchJobs({ query, location, channelId, roleCategoryId, notAppl
 
 export const getApplications = (status) => request('/applications' + buildQuery({ status }));
 export const createApplication = (body) => request('/applications', { method: 'POST', body });
+// Bewerbung auf eine Stelle, die noch nicht in der Datenbank steht (Firma und Stelle im Body)
+export const createManualApplication = (body) => request('/applications/manual', { method: 'POST', body });
 export const updateApplication = (id, body) => request(`/applications/${id}`, { method: 'PUT', body });
 export const deleteApplication = (id) => request(`/applications/${id}`, { method: 'DELETE' });
 export const getApplication = (id) => request(`/applications/${id}`);

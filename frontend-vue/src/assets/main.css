@@ -83,7 +83,7 @@ input, select, textarea, button, .button {
 input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--danger); }
 button { cursor: pointer; }
 button:disabled { opacity: 0.6; cursor: progress; }
-button.primary { background: var(--primary); color: var(--primary-text); border-color: var(--primary); }
+button.primary, .button.primary { background: var(--primary); color: var(--primary-text); border-color: var(--primary); }
 .danger { color: var(--danger); }
 .small-button { padding: 0.25rem 0.55rem; font-size: 0.85rem; }
 .actions { display: flex; gap: 0.5rem; }
