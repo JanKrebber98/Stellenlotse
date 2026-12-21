@@ -60,6 +60,17 @@ def test_missing_required_field_raises_format_error() -> None:
         job_from_json(data)
 
 
+def test_missing_title_falls_back_to_occupation() -> None:
+    # Kommt in echten Antworten vor: Eine solche Stelle darf nicht den ganzen Import stoppen
+    data: dict[str, Any] = {
+        "referenznummer": "1",
+        "firma": "Firma",
+        "hauptberuf": "Frontend-Entwickler/in",
+    }
+
+    assert job_from_json(data).title == "Frontend-Entwickler/in"
+
+
 def test_missing_field_in_response_raises_format_error() -> None:
     response: dict[str, Any] = {"ergebnisliste": [{"referenznummer": "1", "firma": "Firma"}]}
 

@@ -39,8 +39,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--radius",
         type=int,
-        default=25,
-        help="Umkreis um den Ort in Kilometern (Standard: 25).",
+        default=100,
+        help="Umkreis um den Ort in Kilometern (Standard: 100).",
     )
     parser.add_argument(
         "--dry-run",
@@ -84,7 +84,9 @@ def _run(args: argparse.Namespace) -> int:
     jobs = fetch_all_jobs(args.query, args.location, args.radius)
 
     if not jobs:
-        print(f"Keine Stellen gefunden für '{args.query}' in {args.location} (Umkreis {args.radius} km).")
+        print(
+            f"Keine Stellen gefunden für '{args.query}' in {args.location} (Umkreis {args.radius} km)."
+        )
         return EXIT_OK
 
     # 2. Optional als CSV exportieren. Bewusst vor der Datenbank: Die Datei entsteht
@@ -96,12 +98,16 @@ def _run(args: argparse.Namespace) -> int:
     # 3. Bei --dry-run nur anzeigen, nichts in der Datenbank speichern
     if args.dry_run:
         for job in jobs:
-            print(f"{job.reference_number}  {job.title} | {job.company} | {job.location or '-'}")
+            print(
+                f"{job.reference_number}  {job.title} | {job.company} | {job.location or '-'}"
+            )
         print(f"{len(jobs)} Stellen gefunden (Testlauf, nichts gespeichert).")
         return EXIT_OK
 
     # 4. Speichern; Dubletten erkennt save_jobs über die Referenznummer
     with connect() as conn:
         inserted, skipped = save_jobs(conn, jobs)
-    print(f"{len(jobs)} Stellen gefunden: {inserted} neu gespeichert, {skipped} schon vorhanden.")
+    print(
+        f"{len(jobs)} Stellen gefunden: {inserted} neu gespeichert, {skipped} schon vorhanden."
+    )
     return EXIT_OK
