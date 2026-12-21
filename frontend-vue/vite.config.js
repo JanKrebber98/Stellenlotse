@@ -4,6 +4,8 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
 
+import { removeOwnOrigin } from './dev-proxy.js'
+
 // Proxy: Das Frontend ruft /api/... auf seinem eigenen Origin auf, Vite leitet an die
 // Spring-API weiter. Für den Browser ist alles ein Origin, deshalb braucht es hier kein CORS.
 const apiProxy = {
@@ -11,6 +13,7 @@ const apiProxy = {
     target: process.env.API_URL ?? 'http://localhost:8080',
     changeOrigin: true,
     rewrite: (path) => path.replace(/^\/api/, ''),
+    configure: (proxy) => proxy.on('proxyReq', removeOwnOrigin),
   },
 }
 

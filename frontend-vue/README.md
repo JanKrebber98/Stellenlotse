@@ -22,7 +22,7 @@ Das Frontend ruft die API über `/api/...` auf. Der **Vite-Proxy** (`vite.config
 | Befehl | Was |
 |---|---|
 | `npm run dev` | Entwicklungsserver mit Hot Reload (Änderungen sofort im Browser) |
-| `npm run test:unit -- --run` | 25 Tests mit Vitest einmal ausführen (ohne `--run`: Beobachtungsmodus) |
+| `npm run test:unit -- --run` | 27 Tests mit Vitest einmal ausführen (ohne `--run`: Beobachtungsmodus) |
 | `npm run build` | optimierter Build nach `dist/` |
 | `npm run preview` | den Build lokal ansehen (Port 4173, ebenfalls mit Proxy) |
 
@@ -83,7 +83,7 @@ src/
 
 ## Designentscheidungen
 
-- **Vite-Proxy statt CORS:** Im Browser gibt es nur einen Origin. In der Produktion würde man Frontend und API ebenso hinter einer gemeinsamen Adresse ausliefern (z. B. Reverse Proxy).
+- **Vite-Proxy statt CORS:** Im Browser gibt es nur einen Origin. Der Proxy entfernt dessen `Origin`-Header (`dev-proxy.js`), sonst hielte die API jedes Speichern für eine fremde Anfrage (403). In der Produktion würde man Frontend und API ebenso hinter einer gemeinsamen Adresse ausliefern (z. B. Reverse Proxy).
 - **URL als Quelle für Filter:** `JobsView` leitet die Filter per `computed` aus `route.query` ab und lädt bei jeder Änderung neu. Suchen heißt also nur: URL ändern.
 - **Pinia nur für wirklich geteilten Zustand** (Dropdown-Werte). Listen und Formulare bleiben lokal in ihren Ansichten.
 - **Formular arbeitet auf einer Kopie** der Daten und meldet beim Speichern per Event; Fehler erscheinen erst nach dem ersten Speichern-Versuch, danach live.
@@ -95,7 +95,7 @@ src/
 npm run test:unit -- --run
 ```
 
-25 Tests in `src/__tests__/`: Logik (Validierung, API-Fehler, Proxy-Pfad), `StatusBadge`, `JobCard` (Event, gesperrter Button, kein XSS, Such-Link ohne URL), `AsyncState`, `PaginationNav` und `ApplicationForm` (Fehler erst nach Speichern, live verschwinden, `null` statt leerer Felder, Vorbelegung, Serverfehler).
+27 Tests in `src/__tests__/`: Logik (Validierung, API-Fehler, Proxy-Pfad), Vite-Proxy (Origin-Header), `StatusBadge`, `JobCard` (Event, gesperrter Button, kein XSS, Such-Link ohne URL), `AsyncState`, `PaginationNav` und `ApplicationForm` (Fehler erst nach Speichern, live verschwinden, `null` statt leerer Felder, Vorbelegung, Serverfehler).
 
 **Hinweis für Windows:** Vitest muss aus einem Pfad mit großem Laufwerksbuchstaben gestartet werden (`C:\…`, wie im normalen Terminal). Aus `c:\…` (klein) lädt Node Vitest doppelt, und jeder Test scheitert mit „Cannot read properties of undefined (reading 'config')“.
 

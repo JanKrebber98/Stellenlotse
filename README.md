@@ -128,7 +128,7 @@ docker compose up -d mock-service
 | `job_search` | `python -m pytest` | 50 | Docker für die DB-Tests, sonst werden sie übersprungen |
 | `reporting` | `python -m pytest` | 35 | Docker für die DB-Tests, sonst werden sie übersprungen |
 | `frontend-vanilla` | `node --test tests/` | 20 | – |
-| `frontend-vue` | `npm run test:unit -- --run` | 25 | – |
+| `frontend-vue` | `npm run test:unit -- --run` | 27 | – |
 
 Kein Test benutzt die echte Datenbank. Die Integrationstests legen eigene Wegwerf-Datenbanken an und laden dafür dieselben Dateien `schema.sql` und `test_data.sql` wie die echte Datenbank.
 
