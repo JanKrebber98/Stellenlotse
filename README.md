@@ -78,6 +78,16 @@ cmd /c "docker compose exec -T db psql -U <user> -d <datenbank> < db\test_data.s
 
 `<user>` und `<datenbank>` sind die Werte von `POSTGRES_USER` und `POSTGRES_DB` aus der `.env`. Die SQL-Dateien werden mit `cmd /c "… < datei.sql"` geladen und nicht mit `Get-Content | docker`: Windows PowerShell 5.1 würde die Umlaute dabei kaputt machen (aus `Köln` wird `K??ln`).
 
+### Alles auf einmal starten (Windows)
+
+Wenn die Datenbank eingerichtet ist, startet ein Doppelklick auf `start-all.cmd` alles: Docker Desktop, Datenbank, Mock-Service, API und Vue-Oberfläche. Danach öffnet sich der Browser. Im Terminal geht es mit:
+
+```powershell
+.\start-all.ps1
+```
+
+Was schon läuft, wird übersprungen. API und Oberfläche laufen in eigenen Fenstern und werden dort mit Strg+C beendet. Die Schritte 2 und 3 zeigen denselben Start von Hand.
+
 ### 2. API starten
 
 ```powershell
