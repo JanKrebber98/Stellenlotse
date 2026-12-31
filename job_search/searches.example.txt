@@ -1,0 +1,5 @@
+# Suchaufträge, die start-all.ps1 bei jedem Start abarbeitet.
+# Kopieren nach searches.txt (bleibt lokal, siehe .gitignore) und anpassen.
+# Eine Suche pro Zeile: Suchbegriff; Ort; Umkreis in km. Zeilen mit # werden übersprungen.
+Junior Software-Entwickler; Berlin; 50
+Java Entwickler; Hamburg; 25

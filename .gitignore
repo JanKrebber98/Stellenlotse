@@ -51,3 +51,6 @@ job_search/*.csv
 
 # Wochenreports enthalten echte Bewerbungsdaten (aus own_data.sql) und bleiben lokal
 reports/
+
+# Eigene Suchaufträge für start-all.ps1 (Vorlage: job_search/searches.example.txt)
+job_search/searches.txt
