@@ -80,13 +80,13 @@ cmd /c "docker compose exec -T db psql -U <user> -d <datenbank> < db\test_data.s
 
 ### Alles auf einmal starten (Windows)
 
-Wenn die Datenbank eingerichtet ist, startet ein Doppelklick auf `start-all.cmd` alles: Docker Desktop, Datenbank, Mock-Service, API und Vue-Oberfläche. Danach öffnet sich der Browser. Im Terminal geht es mit:
+Wenn die Datenbank eingerichtet ist, startet ein Doppelklick auf `start-all.cmd` alles: Docker Desktop, Datenbank, Mock-Service, API und Vue-Oberfläche. Außerdem holt es neue Stellen von der Arbeitsagentur, mit den Suchen aus `job_search\searches.txt` (siehe [job_search](job_search/README.md#mehrere-suchen-auf-einmal)). Danach öffnet sich der Browser. Im Terminal geht es mit:
 
 ```powershell
 .\start-all.ps1
 ```
 
-Was schon läuft, wird übersprungen. API und Oberfläche laufen in eigenen Fenstern und werden dort mit Strg+C beendet. Die Schritte 2 und 3 zeigen denselben Start von Hand.
+Was schon läuft, wird übersprungen. API, Oberfläche und Stellensuche laufen in eigenen Fenstern; API und Oberfläche werden dort mit Strg+C beendet. Mit `-NoJobSearch` startet alles ohne Stellensuche, mit `-NoBrowser` ohne Browser. Die Schritte 2 und 3 zeigen denselben Start von Hand.
 
 ### 2. API starten
 
