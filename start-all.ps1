@@ -1,9 +1,11 @@
 ﻿# Startet Stellenlotse komplett: Docker, Datenbank, Mock-Service, API und Vue-Oberfläche.
+# Außerdem holt es neue Stellen von der Arbeitsagentur (Suchen aus job_search\searches.txt).
 # Was schon läuft, wird nicht noch einmal gestartet.
 #
-#   .\start-all.ps1              alles starten und den Browser öffnen
-#   .\start-all.ps1 -NoBrowser   ohne Browser
-param([switch]$NoBrowser)
+#   .\start-all.ps1                alles starten und den Browser öffnen
+#   .\start-all.ps1 -NoBrowser     ohne Browser
+#   .\start-all.ps1 -NoJobSearch   ohne neue Stellen zu holen
+param([switch]$NoBrowser, [switch]$NoJobSearch)
 
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
@@ -90,6 +92,17 @@ $databaseReady = Wait-Until {
     $LASTEXITCODE -eq 0
 } 60
 if (-not $databaseReady) { Stop-WithError 'Die Datenbank antwortet nicht. Siehe: docker compose logs db' }
+
+# --- Neue Stellen holen ---
+# Läuft in einem eigenen Fenster neben API und Oberfläche her, braucht nur die Datenbank
+if ($NoJobSearch) {
+    Write-Step 'Stellensuche übersprungen (-NoJobSearch).'
+} elseif (-not (Test-Path (Join-Path $root 'job_search\searches.txt'))) {
+    Write-Step 'Stellensuche übersprungen: job_search\searches.txt fehlt (Vorlage: searches.example.txt).'
+} else {
+    Write-Step 'Stellensuche startet in einem eigenen Fenster ...'
+    Start-Window 'Stellenlotse Stellensuche' 'job_search' '.\run-searches.ps1'
+}
 
 # --- API ---
 if (Test-Url $apiCheckUrl) {

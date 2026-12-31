@@ -60,6 +60,17 @@ python -m job_search "Java Entwickler" --location Köln --csv stellen.csv
 
 `python -m job_search --help` zeigt die Hilfe.
 
+### Mehrere Suchen auf einmal
+
+`run-searches.ps1` arbeitet alle Suchen aus `searches.txt` nacheinander ab. Das passiert auch automatisch bei jedem Start über `start-all.cmd` im Repo-Wurzelordner, in einem eigenen Fenster.
+
+```powershell
+Copy-Item searches.example.txt searches.txt   # einmalig, dann eigene Suchen eintragen
+.\run-searches.ps1
+```
+
+Eine Suche pro Zeile im Format `Suchbegriff; Ort; Umkreis in km`, Zeilen mit `#` werden übersprungen. `searches.txt` bleibt lokal (`.gitignore`), weil sie verrät, wo und wonach man sucht.
+
 ### Fehlermeldungen und Exit-Codes
 
 Erwartete Fehler erscheinen als kurze Meldung statt als Traceback, zum Beispiel:
